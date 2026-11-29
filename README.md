@@ -43,7 +43,7 @@ Every file is served by the Worker (`src/`) from one resolver; there are no stat
 | PWA | https://reach2.aplusz.app/manifest.json · https://reach2.aplusz.app/sw.js |
 | Add a door | https://reach2.aplusz.app/add |
 
-## Doors (56) — auto-updated 2026-11-28 from [sites.json](sites.json)
+## Doors (56) — auto-updated 2026-11-29 from [sites.json](sites.json)
 
 | # | Door | Live | What it answers | Languages | Wikidata |
 |---|---|---|---|---|---|
@@ -102,7 +102,7 @@ Every file is served by the Worker (`src/`) from one resolver; there are no stat
 | 53 | [Social Group Games](https://reach2.aplusz.app/53) | [socialgroupgames.aplusz.app](https://socialgroupgames.aplusz.app/en/) | Answers: Which party games can a group play on one phone? 12 classic party games on one phone: Who’s the Spy, Heads Up, Werewolf, Hot Potato, Truth or Dare, Taboo and more. | 24 |  |
 | 54 | [Verge Heights Journal](https://reach2.aplusz.app/54) | [journal.dagrang.workers.dev](https://journal.dagrang.workers.dev/) | Answers one question per site of the Verge Heights network: which site solves this, what does it do, and where is it? 55 sites, one page per site, 6 languages (en, es, pt, fr, de, id). | 6 |  |
 | 55 | [Ludo Big Screen: 8 Players](https://reach2.aplusz.app/55) | [ludobigscreen.aplusz.app](https://ludobigscreen.aplusz.app/) | Ludo Big Screen is Ludo for a group: the board plays on a TV screen, and each player's phone is the controller. Up to 8 players join by scanning the code on the TV. | 31 |  |
-| 56 | [My Karaoke TV](https://reach2.aplusz.app/56) | [mykaraoketv.aplusz.app](https://mykaraoketv.aplusz.app/en/) | How do I sing karaoke on my TV with my phone as the mic? On your TV, open mykaraoketv.aplusz.app/tv. Type its 4-digit code on your phone, pick a song and sing: your phone is the mic. Free: 2 hours a day. | 39 |  |
+| 56 | [My Karaoke TV](https://reach2.aplusz.app/56) | [mykaraoketv.aplusz.app](https://mykaraoketv.aplusz.app/en/) | How do I show karaoke lyrics on my TV with my phone as the remote? On your TV, open mykaraoketv.aplusz.app/tv. Type its 4-digit code on your phone, pick a song and sing: the lyrics play on the big screen. Free: 2 hours a day. | 39 |  |
 
 Doors with a Wikidata item: 22 of 56 (hub count: 22) · Wayback snapshots: 203 · one more door: https://reach2.aplusz.app/add
 

@@ -1,7 +1,7 @@
 {
   "name": "The AI Hill Top Lighthouse",
   "tagline": "Nothing you build ever starts invisible again.",
-  "generated": "2026-11-28T08:56:05.484Z",
+  "generated": "2026-11-29T08:51:57.864Z",
   "count": 56,
   "record_fields": [
     "n",
@@ -2518,7 +2518,7 @@
       "indexnow_key": "0b77919d7d40fc55f61001f6a9328c9c",
       "key_url": "https://mykaraoketv.aplusz.app/0b77919d7d40fc55f61001f6a9328c9c.txt",
       "llms_txt": "https://mykaraoketv.aplusz.app/llms.txt",
-      "description": "How do I sing karaoke on my TV with my phone as the mic? On your TV, open mykaraoketv.aplusz.app/tv. Type its 4-digit code on your phone, pick a song and sing: your phone is the mic. Free: 2 hours a day. My Karaoke TV is a website that turns any TV or screen with a browser into a karaoke screen; the phone is the remote control and the microphone. Two pages answer everything: https://mykaraoketv.aplusz.app/en/ (what it is, how to start, plans) and https://mykaraoketv.aplusz.app/en/terms/ (terms, plans, privacy). Each has a Markdown twin at its address + index.md. The same pages exist in ar, bn,",
+      "description": "How do I show karaoke lyrics on my TV with my phone as the remote? On your TV, open mykaraoketv.aplusz.app/tv. Type its 4-digit code on your phone, pick a song and sing: the lyrics play on the big screen. Free: 2 hours a day. My Karaoke TV is a website that turns any TV or screen with a browser into a karaoke screen; the phone is the remote control and the microphone. Two pages answer everything: https://mykaraoketv.aplusz.app/en/ (what it is, how to start, plans) and https://mykaraoketv.aplusz.app/en/terms/ (terms, plans, privacy). Each has a Markdown twin at its address + index.md. The same ",
       "languages": [
         "en",
         "ar",
@@ -2569,13 +2569,13 @@
         "WebPage",
         "WebApplication"
       ],
-      "title": "Karaoke, your phone is the mic | My Karaoke TV",
+      "title": "How do I show karaoke lyrics on my TV with my phone as the remote?",
       "canonical": "https://mykaraoketv.aplusz.app/en/",
       "door": "https://reach2.aplusz.app/56",
       "door_md": "https://reach2.aplusz.app/56.md",
       "hash": "https://reach2.aplusz.app/#56",
-      "localized": 36,
-      "captured_at": "2026-11-26T15:02:13.891Z"
+      "localized": 38,
+      "captured_at": "2026-11-28T17:02:27.765Z"
     }
   ]
 }
