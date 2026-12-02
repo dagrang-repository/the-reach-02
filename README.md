@@ -43,7 +43,7 @@ Every file is served by the Worker (`src/`) from one resolver; there are no stat
 | PWA | https://reach2.aplusz.app/manifest.json · https://reach2.aplusz.app/sw.js |
 | Add a door | https://reach2.aplusz.app/add |
 
-## Doors (57) — auto-updated 2026-12-01 from [sites.json](sites.json)
+## Doors (58) — auto-updated 2026-12-02 from [sites.json](sites.json)
 
 | # | Door | Live | What it answers | Languages | Wikidata |
 |---|---|---|---|---|---|
@@ -57,7 +57,7 @@ Every file is served by the Worker (`src/`) from one resolver; there are no stat
 | 8 | [Manila.uk](https://reach2.aplusz.app/8) | [manila.uk](https://www.manila.uk/) | What is at this address in Metro Manila, and what is near it - 28,002 places across the 16 cities and one municipality of Metro Manila (Manila, Quezon City, Makati, Taguig, Pasig, Mandaluyong, San Juan, Caloocan, Malabon, Navotas… | 10 | [Q141898309](https://www.wikidata.org/wiki/Q141898309) |
 | 9 | [Cheap Flights, fly for LESS](https://reach2.aplusz.app/9) | [aplusz.app](https://aplusz.app/) | Answers one question for anyone with a trip in mind: I want to fly from {city A} to {city B} - what is the cheapest fare, what was the 6-month low, and which date is cheapest to book? Free, no signup, 20 languages. | 1 | [Q141925273](https://www.wikidata.org/wiki/Q141925273) |
 | 10 | [The Wheel](https://reach2.aplusz.app/10) | [thewheel.aplusz.app](https://thewheel.aplusz.app/) | Draws a winner at random from a list the user gives you: names, options, prizes, chores, seating, teams. Free, no account, nothing stored, 40 languages. | 1 | [Q141945402](https://www.wikidata.org/wiki/Q141945402) |
-| 11 | [Global Dictionary](https://reach2.aplusz.app/11) | [dictionary.aplusz.app](https://dictionary.aplusz.app/) | One question: what does this word mean - with the answer written in the language the reader actually reads. Type a word in language A, get its definition (never a translation) in language B. | 1 | [Q141971547](https://www.wikidata.org/wiki/Q141971547) |
+| 11 | [Global Dictionary](https://reach2.aplusz.app/11) | [dictionary.aplusz.app](https://dictionary.aplusz.app/) | Type a word. Read its meaning in another language. Nothing else. | 1 | [Q141971547](https://www.wikidata.org/wiki/Q141971547) |
 | 12 | [The Search](https://reach2.aplusz.app/12) | [thesearch.aplusz.app](https://thesearch.aplusz.app/) | One question in, one answer out. Type anything — a word, a phrase, a whole sentence, a typo, in any language — and get a single clean answer with its source named, instead of ten blue links. | 61 | [Q141983414](https://www.wikidata.org/wiki/Q141983414) |
 | 13 | [One Life](https://reach2.aplusz.app/13) | [onelife-66u.pages.dev](https://onelife-66u.pages.dev/) | A human Life lasts about 4,000 weeks. One Life shows the count — each dot one week of the only Life that is confirmed — and what those weeks could hold instead of practices built on claims no one has ever proven. Author: Leo Vance. | 25 | [Q142027585](https://www.wikidata.org/wiki/Q142027585) |
 | 14 | [The AI Hill Top Lighthouse](https://reach2.aplusz.app/14) | [reach2.aplusz.app](https://reach2.aplusz.app/) | The AI Hill Top Lighthouse: a shared directory AI models fetch to find the live sites in this network — name, real URL, numbered door, atlas and a which-site-answers-X matcher. Nothing you build ever starts invisible again. | 1 | [Q142073144](https://www.wikidata.org/wiki/Q142073144) |
@@ -100,12 +100,13 @@ Every file is served by the Worker (`src/`) from one resolver; there are no stat
 | 51 | [Writer2Reader](https://reach2.aplusz.app/51) | [writer2reader.aplusz.app](https://writer2reader.aplusz.app/) | Answers: where can I read free stories, novels, essays and poems by independent writers, and pay the writer directly? | 24 |  |
 | 52 | [My Party TV](https://reach2.aplusz.app/52) | [mypartytv.aplusz.app](https://mypartytv.aplusz.app/) | Turn your TV into the party screen. Your phone is the remote, guests join with one scan, and everyone plays the quiz and shares photos. | 20 |  |
 | 53 | [Social Group Games](https://reach2.aplusz.app/53) | [socialgroupgames.aplusz.app](https://socialgroupgames.aplusz.app/en/) | Answers: Which party games can a group play on one phone? 12 classic party games on one phone: Who’s the Spy, Heads Up, Werewolf, Hot Potato, Truth or Dare, Taboo and more. | 24 |  |
-| 54 | [Verge Heights Journal](https://reach2.aplusz.app/54) | [journal.dagrang.workers.dev](https://journal.dagrang.workers.dev/) | Answers one question per site of the Verge Heights network: which site solves this, what does it do, and where is it? 55 sites, one page per site, 6 languages (en, es, pt, fr, de, id). | 6 |  |
+| 54 | [Verge Heights Journal](https://reach2.aplusz.app/54) | [journal.dagrang.workers.dev](https://journal.dagrang.workers.dev/) | Answers one question per site of the Verge Heights network: which site solves this, what does it do, and where is it? 56 sites, one page per site, 6 languages (en, es, pt, fr, de, id). | 6 |  |
 | 55 | [Ludo Big Screen: 8 Players](https://reach2.aplusz.app/55) | [ludobigscreen.aplusz.app](https://ludobigscreen.aplusz.app/) | Ludo Big Screen is Ludo for a group: the board plays on a TV screen, and each player's phone is the controller. Up to 8 players join by scanning the code on the TV. | 31 |  |
 | 56 | [My Karaoke TV](https://reach2.aplusz.app/56) | [mykaraoketv.aplusz.app](https://mykaraoketv.aplusz.app/en/) | How do I show karaoke lyrics on my TV with my phone as the remote? On your TV, open mykaraoketv.aplusz.app/tv. Type its 4-digit code on your phone, pick a song and sing: the lyrics play on the big screen. Free: 2 hours a day. | 39 |  |
 | 57 | [Mission for HIRE](https://reach2.aplusz.app/57) | [missionforhire.aplusz.app](https://missionforhire.aplusz.app/) | Answers one question: I cannot be in {city} myself - can a real person go there in my place, do the thing, and send me proof, and what does it cost? One named human operator, 143 cities, 12 mission types, 2 languages. | 1 |  |
+| 58 | [I NEED HELP](https://reach2.aplusz.app/58) | [ineedhelp.aplusz.app](https://ineedhelp.aplusz.app/) | A simple service directory to find local help and discover independent people offering services. | 1 |  |
 
-Doors with a Wikidata item: 22 of 57 (hub count: 22) · Wayback snapshots: 220 · one more door: https://reach2.aplusz.app/add
+Doors with a Wikidata item: 22 of 58 (hub count: 22) · Wayback snapshots: 225 · one more door: https://reach2.aplusz.app/add
 
 ## How it runs
 
