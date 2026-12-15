@@ -30,6 +30,7 @@ import {
   today,
   confidenceOf,
   TITLE_MAX,
+  doorTitle,
 } from "./seo.js";
 
 export { doorHeadline, doorQuestion, doorAnswer };
@@ -165,7 +166,7 @@ export function doorHtml(slot, env, slots = null) {
   const live = safeUrl(slot.url);
   const graph = jsonLdDoor(slot, env);
   const { prev, next } = neighbours(slot, slots || []);
-  const title = clip(headline, TITLE_MAX);
+  const title = doorTitle(slot);
   const closed = slot.status === "closed";
   const description = metaDescription(closed ? `${answer} ${statusLine(slot)}` : `${answer} Live: ${slot.url}`);
   const secs = slot.self ? [] : sections(slot);

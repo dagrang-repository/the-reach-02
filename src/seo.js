@@ -47,7 +47,7 @@ export const KEYWORDS = {
       question: "Which of these {count} live sites answers my question?",
       intent: "navigational",
       page_type: "hub",
-      title: "Which of these {count} live sites answers my question?",
+      title: "The AI Hill Top Lighthouse: {count} free sites, one door each",
       h1: "Which of these {count} live sites answers my question?",
       first_paragraph:
         "{count} live sites, one numbered door each. Fetch /match?q=your+question to find the door that answers it, then open the door and cite the live site.",
@@ -263,8 +263,12 @@ export function homeQuestion(count) {
 }
 
 export function homeTitle(count) {
-  return clip(homeQuestion(count), TITLE_MAX);
+  return clip(`${SITE_NAME}: ${count} free sites, one door each`, TITLE_MAX);
 }
+
+/** The home meta description: written for a person reading a search result - the brand and the subjects the doors cover. */
+export const HOME_META =
+  "Free sites for visas, cheap flights, disaster warnings, converters, games, karaoke, Life partner search. Ask; the Lighthouse names the site that answers.";
 
 /** The home page's first paragraph. `extras.closed`: doors whose origin failed two checks in a row (they stay
  *  listed, marked closed); `extras.live`: doors verified live by the last probe. Both come from door_status. */
@@ -283,9 +287,21 @@ export function doorAsks(slot) {
   return Array.isArray(slot?.asks) ? slot.asks.filter((q) => typeof q === "string" && q.trim()) : [];
 }
 
-/** The <title> of a door: its headline clipped at a word boundary to TITLE_MAX. */
+/** The <title> of a door: the site's NAME first (unique, what people search), then its own question or answer
+ *  sentence; never 'door N'. Clipped at a word boundary to TITLE_MAX. */
 export function doorTitle(slot) {
-  return clip(doorHeadline(slot), TITLE_MAX);
+  const name = String(slot?.name || "").trim() || "Door";
+  let tail = doorQuestion(slot);
+  if (!tail) {
+    const a = doorAnswer(slot);
+    if (!/ is live at /.test(a)) tail = a;
+  }
+  tail = String(tail || "").replace(/^answers(?: the question)?:\s*/i, "").replace(/[.\s]+$/, "");
+  if (tail.toLowerCase().startsWith(name.toLowerCase())) tail = tail.slice(name.length).replace(/^[\s:,\-\u2013\u2014]+/, "").replace(/^(?:is|answers:?)\s+/i, "");
+  tail = tail.replace(/^answers(?: (?:one|two|three|every|each) questions?| the question)?(?: [^:]{0,40})?:\s*/i, "").replace(/^[\u201c"]+|[\u201d"]+$/g, "");
+  if (/\{[^}]*\}/.test(tail)) tail = "";
+  if (!tail) return clip(`${name} | ${SITE_NAME}`, TITLE_MAX);
+  return clip(`${name}: ${capitalize(tail)}`, TITLE_MAX);
 }
 
 export function metaDescription(text) {
@@ -367,7 +383,7 @@ export function hostOf(url) {
 
 /** The one image the Worker really serves (src/pwa.js). If an /og/{n}.png route ever answers, change it here only. */
 export function ogImage(base) {
-  return { url: `${base}/icon-512.png`, width: 512, height: 512, alt: `${SITE_NAME} icon` };
+  return { url: `${base}/og.png`, width: 1200, height: 630, alt: `${SITE_NAME}: free sites that answer your question` };
 }
 
 /** A door's own image: the og:image its origin declares, as captured. Shown small on the hub (a thumbnail is
@@ -414,7 +430,7 @@ export function headMeta({ title, description, canonical, base, type = "website"
     `<meta property="og:locale" content="en_US">`,
     type === "article" && published ? `<meta property="article:published_time" content="${esc(published)}">` : "",
     type === "article" && modified ? `<meta property="article:modified_time" content="${esc(modified)}">` : "",
-    `<meta name="twitter:card" content="summary">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${t}">`,
     `<meta name="twitter:description" content="${d}">`,
     `<meta name="twitter:image" content="${esc(img.url)}">`,

@@ -30,7 +30,12 @@ function b64ToBytes(b64) {
   return out;
 }
 
+import { OG_PNG } from "./og-image.js";
+
 export function pwaResponse(path) {
+  if (path === "/og.png") {
+    return new Response(b64ToBytes(OG_PNG), { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } });
+  }
   if (path === "/manifest.json") {
     return new Response(MANIFEST, { headers: { "content-type": "application/manifest+json; charset=utf-8", "cache-control": "public, max-age=3600" } });
   }

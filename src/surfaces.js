@@ -145,7 +145,7 @@ export async function doorHtmlOf(slot, env, slots) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(q)} - Door ${slot.n}, The Reach 02</title>
+<title>${escapeHtml(q)} - ${escapeHtml(slot.name || `Door ${slot.n}`)}, The AI Hill Top Lighthouse</title>
 <meta name="description" content="${escapeHtml(`${slot.name} lives at ${slot.url}. Door ${slot.n} of The AI Hill Top Lighthouse.`)}">
 <link rel="canonical" href="${base}/${slot.n}">
 <link rel="alternate" type="text/markdown" href="${base}/${slot.n}.md">
@@ -153,7 +153,7 @@ export async function doorHtmlOf(slot, env, slots) {
 <link rel="alternate" type="application/json+oembed" href="${base}/api/oembed?url=${encodeURIComponent(`${base}/${slot.n}`)}" title="${escapeHtml(q)}">
 <link rel="describedby" type="text/markdown" href="${base}/llms.txt">
 <link rel="license" type="application/rsl+xml" href="${base}/license.xml">
-<link rel="search" type="application/opensearchdescription+xml" href="${base}/opensearch.xml" title="The Reach 02">
+<link rel="search" type="application/opensearchdescription+xml" href="${base}/opensearch.xml" title="The AI Hill Top Lighthouse">
 <style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0f1a12;color:#e8f6e4}main{max-width:44rem;margin:0 auto;padding:2rem 1.25rem}a{color:#8dff9a}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:.35rem .5rem;border-bottom:1px solid #2d5a34}th{white-space:nowrap}nav a{margin-right:1rem}</style>
 </head>
 <body><main>
@@ -467,7 +467,7 @@ export const MCP_DESCRIPTION = "Which of these live sites answers my question? M
 export function mcpCard(base) {
   return buildServerCard({
     name: MCP_NAME,
-    title: "The Reach 02 - which site answers this?",
+    title: "The AI Hill Top Lighthouse - which site answers this?",
     description: MCP_DESCRIPTION,
     version: MCP_VERSION,
     websiteUrl: `${base}/`,
@@ -793,8 +793,8 @@ export async function hubSurfaces(path, request, url, env, slots, publicMap) {
     if ((url.searchParams.get("format") || "json") !== "json") return new Response(JSON.stringify({ error: "only format=json is implemented" }), { status: 501, headers: { "content-type": JSON_T } });
     const card = oembedFor(base, url.searchParams.get("url") || "", slots);
     if (!card) return new Response(JSON.stringify({ error: "no card for this URL; embeddable URLs are the home page and the doors /{n}" }), { status: 404, headers: { "content-type": JSON_T } });
-    const html = `<blockquote><p>${escapeHtml(card.title)} ${escapeHtml(card.answer)} <a href="${escapeHtml(card.href)}">The Reach 02</a>${card.live ? ` &middot; <a href="${escapeHtml(card.live)}">${escapeHtml(card.name)}</a>` : ""}</p></blockquote>`;
-    return file(JSON.stringify({ version: "1.0", type: "rich", provider_name: "The Reach 02", provider_url: `${base}/`, title: card.title, html, width: 600, height: 140, cache_age: 3600 }, null, 2) + "\n", "application/json+oembed; charset=utf-8");
+    const html = `<blockquote><p>${escapeHtml(card.title)} ${escapeHtml(card.answer)} <a href="${escapeHtml(card.href)}">The AI Hill Top Lighthouse</a>${card.live ? ` &middot; <a href="${escapeHtml(card.live)}">${escapeHtml(card.name)}</a>` : ""}</p></blockquote>`;
+    return file(JSON.stringify({ version: "1.0", type: "rich", provider_name: "The AI Hill Top Lighthouse", provider_url: `${base}/`, title: card.title, html, width: 600, height: 140, cache_age: 3600 }, null, 2) + "\n", "application/json+oembed; charset=utf-8");
   }
   return null;
 }

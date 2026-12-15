@@ -9,6 +9,7 @@ import {
   homeQuestion,
   homeTitle,
   homeAnswer,
+  HOME_META,
   metaDescription,
   homeDate,
   doorHeadline,
@@ -322,7 +323,8 @@ export function hillHtml(slots, graph = null, env = undefined, publicMap = null)
   const answer = homeAnswer(count, base, { closed: closed.length, live: doors.filter((s) => s.status === "live").length });
   const g = graph || jsonLdHill(slots, env, publicMap);
   const date = graphDate(g) || homeDate(slots, publicMap);
-  const items = doors
+  /* closed doors sit at the end of the list, so the live ones lead */
+  const items = [...doors.filter((s) => s.status !== "closed"), ...closed]
     .map((s) => {
       const live = safeUrl(s.url);
       const host = esc(hostOf(s.url));
@@ -340,7 +342,7 @@ export function hillHtml(slots, graph = null, env = undefined, publicMap = null)
   <meta name="viewport" content="width=device-width, initial-scale=1">
   ${headMeta({
     title: homeTitle(count),
-    description: metaDescription(answer),
+    description: metaDescription(HOME_META),
     canonical: `${base}/`,
     base,
     type: "website",
