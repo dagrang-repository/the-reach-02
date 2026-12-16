@@ -1,5 +1,6 @@
 /** Public, no-token hub endpoints. Rule: a path named in llms.txt / robots / sitemap / catalogs never 401s. */
 import { crawlersJson } from "./crawlers.js";
+import { indexNowProof } from "./indexnow.js";
 import { sitesJson, sitesMd } from "./capture.js";
 import { loadSweep } from "./doors.js";
 import { publicBase } from "./hill.js";
@@ -39,7 +40,7 @@ export function hubCatalog(env, slots) {
   const entries = [
     {
       identifier: urnAir(host, "server", "hub"),
-      displayName: "The Reach 02 MCP",
+      displayName: "The AI Hill Top Lighthouse MCP",
       type: MEDIA.serverCard,
       url: serverCardUrl(`${base}/mcp`),
       description: MCP_DESCRIPTION,
@@ -49,7 +50,7 @@ export function hubCatalog(env, slots) {
     },
     {
       identifier: urnAir(host, "api", "hub"),
-      displayName: "The Reach 02 REST API",
+      displayName: "The AI Hill Top Lighthouse REST API",
       type: MEDIA.openapi,
       url: `${base}/openapi.json`,
       description: "Keyless read API: which door answers a question (GET /match?q=), one door's record (GET /{n}.json), every record (GET /sites.json).",
@@ -58,7 +59,7 @@ export function hubCatalog(env, slots) {
     },
     {
       identifier: urnAir(host, "agent", "hub"),
-      displayName: "The Reach 02 A2A agent",
+      displayName: "The AI Hill Top Lighthouse A2A agent",
       type: MEDIA.agentCard,
       url: `${base}/.well-known/agent-card.json`,
       description: "The same resolver as an agent: send the question as text, get the door that answers it and the live URL to cite.",
@@ -67,7 +68,7 @@ export function hubCatalog(env, slots) {
     },
     {
       identifier: urnAir(host, "skill", SKILL_NAME),
-      displayName: "The Reach 02 skill",
+      displayName: "The AI Hill Top Lighthouse skill",
       type: MEDIA.skillMd,
       url: `${base}/.well-known/agent-skills/${SKILL_NAME}/SKILL.md`,
       description: "When to ask this hub, which arguments are invalid, and what not to do with the answer.",
@@ -125,6 +126,10 @@ export async function publicExtra(path, env, slots, publicMap, request = null) {
       },
       { "content-type": "application/feed+json; charset=utf-8" }
     );
+  }
+  if (path === "/indexnow.json") {
+    /* proof that the IndexNow pushes were accepted (src/indexnow.js) */
+    return json(await indexNowProof(env));
   }
   if (path === "/crawlers.json") {
     /* proof that AI crawlers read this hub: verified visits per bot, class and door (src/crawlers.js) */

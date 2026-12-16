@@ -191,14 +191,24 @@ function linksToHubOf(text) {
  *  facts (the origin's own question lines, negatives, keywords), liveness from door_status (src/liveness.js), the
  *  honest-capture attempt fields, the confidence (confidenceOf), the verified languages beside the declared count,
  *  the origin's verified sameAs, its link back to the hub and its localized pages. */
+/** The site's own main address when it names one on the same host (www. ignored), else the registered address. */
+export function liveUrlOf(url, canonical) {
+  try {
+    const a = new URL(url), c = new URL(String(canonical || ""));
+    const bare = (h) => h.replace(/^www\./i, "").toLowerCase();
+    if (c.protocol === "https:" && bare(a.host) === bare(c.host)) return c.href;
+  } catch { /* no usable canonical */ }
+  return url;
+}
+
 export async function numberedSites(env, allFn) {
   const query = allFn || dbAll;
   if (!doorNumbersReady) await ensureDoorNumbers(env).catch(() => null);
   const where = `WHERE s.active = 1 ORDER BY s.door_n ASC`;
   const tries = [
-    `SELECT s.*, b.punch_line, b.summary, b.who_for, b.updated_at AS briefing_updated_at, a.profile_json, a.briefing_stamp AS atlas_briefing_stamp, w.qid AS wikidata_qid
+    `SELECT s.*, b.punch_line, b.summary, b.who_for, b.updated_at AS briefing_updated_at, a.profile_json, a.briefing_stamp AS atlas_briefing_stamp, CASE WHEN w.status = 'deleted' THEN NULL ELSE w.qid END AS wikidata_qid
      FROM sites s LEFT JOIN briefings b ON b.site_id = s.id LEFT JOIN atlas a ON a.site_id = s.id LEFT JOIN wikidata w ON w.site_id = s.id ${where}`,
-    `SELECT s.*, b.punch_line, b.summary, b.who_for, w.qid AS wikidata_qid
+    `SELECT s.*, b.punch_line, b.summary, b.who_for, CASE WHEN w.status = 'deleted' THEN NULL ELSE w.qid END AS wikidata_qid
      FROM sites s LEFT JOIN briefings b ON b.site_id = s.id LEFT JOIN wikidata w ON w.site_id = s.id ${where}`,
     `SELECT s.*, b.punch_line, b.summary, b.who_for, b.updated_at AS briefing_updated_at, a.profile_json, a.briefing_stamp AS atlas_briefing_stamp
      FROM sites s LEFT JOIN briefings b ON b.site_id = s.id LEFT JOIN atlas a ON a.site_id = s.id ${where}`,
@@ -237,7 +247,10 @@ export async function numberedSites(env, allFn) {
         path: `${base}/${n}`,
         id: s.id,
         name: s.name,
-        url: s.url,
+        /* the address the site itself names as its main page (its rel=canonical), when it is on the same site;
+           the registered address stays in origin_url for keys, payments and matching */
+        url: liveUrlOf(s.url, capture.canonical),
+        origin_url: s.url,
         self,
         punch: atlas.punch || s.punch_line || s.name,
         summary: s.summary || "",
@@ -313,6 +326,24 @@ function verifyMetas(env) {
 /** The hub home page, server-rendered: every door is a real <a href="/{n}"> in <main> before any script runs.
  *  The list is the page, with or without JS: each door's question is the visible anchor text of its link. `graph` (jsonLdHill) and `publicMap` (the reach_map
  *  row) are optional; the visible date is read back from the graph so it always equals WebPage.dateModified. */
+/** Subject groups for the home list, first match wins; read from the site's own name, line, keywords and description. */
+export const TOPICS = [
+  { id: "hubs", label: "Hubs and site services", re: /\b(hub|pass|push\w*|hire|lighthouse|directory)\b/i },
+  { id: "travel", label: "Travel, visas and places", re: /\b(flights?|airfare|visa|travel|trip|dumaguete|manila|philippines|bike|bicycle|hammock|disaster|warning|earthquake|nepal|meet ?up|places)\b/i },
+  { id: "money", label: "Money, prices and shopping", re: /\b(price|prices|cheap|cheapest|currency|exchange|rich|money|sell|seller|buy|buyer|shop|vault|watch|gold|deal|donat\w*)\b/i },
+  { id: "life", label: "Life, health and partners", re: /\b(veliane|gambl\w*|smok\w*|weight|partner|singles|dating|marri\w*|wife|health|habit|sleep|relax|life)\b/i },
+  { id: "learn", label: "Reading, words and learning", re: /\b(read|reader|writer|stor(y|ies)|novel|book|news|dictionary|definition|translat\w*|learn|teach|journal|search|answer)\b/i },
+  { id: "fun", label: "Games, music and fun", re: /\b(casino|slots|blackjack|ludo|shoot|game|games|pool|billiard|puzzle|karaoke|music|party|quiz|wheel|spin|fun|play)\b/i },
+  { id: "tools", label: "Tools, converters and assistants", re: /\b(fix my pc|pc|convert\w*|converter|clock|remind\w*|assistant|ai|api|tool|file|calculator)\b/i },
+  { id: "more", label: "More sites", re: /./ },
+];
+export function topicOf(s) {
+  const text = [s.name, s.punch, s.question, ...(s.keywords || []), s.description].filter(Boolean).join(" ");
+  const name = String(s.name || "");
+  /* the name decides first (it is what the site is), then everything it says about itself */
+  return (TOPICS.find((t) => t.id !== "more" && t.re.test(name)) || TOPICS.find((t) => t.id !== "hubs" && t.re.test(text))).id;
+}
+
 export function hillHtml(slots, graph = null, env = undefined, publicMap = null) {
   const base = publicBase(env);
   /* the hub's own door is the page itself: it is not one of "these sites" */
@@ -324,8 +355,7 @@ export function hillHtml(slots, graph = null, env = undefined, publicMap = null)
   const g = graph || jsonLdHill(slots, env, publicMap);
   const date = graphDate(g) || homeDate(slots, publicMap);
   /* closed doors sit at the end of the list, so the live ones lead */
-  const items = [...doors.filter((s) => s.status !== "closed"), ...closed]
-    .map((s) => {
+  const row = (s) => {
       const live = safeUrl(s.url);
       const host = esc(hostOf(s.url));
       /* the site's own image as a 24 px thumbnail (decoration); doors whose origin declares none get nothing */
@@ -333,7 +363,21 @@ export function hillHtml(slots, graph = null, env = undefined, publicMap = null)
       const th = image ? `<img class="th" src="${esc(image)}" alt="" width="24" height="24" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
       const shut = s.status === "closed" ? ` <span class="closed">(closed since ${esc(String(s.closed_since || "").slice(0, 10))})</span>` : "";
       return `      <li id="door-${s.n}">${th}<a href="/${s.n}">${esc(s.question || doorHeadline(s))}</a> - ${live ? `<a href="${esc(live)}">${host}</a>` : host}${shut}</li>`;
-    })
+  };
+  /* doors grouped by subject under one heading each, so readers and engines see what the site covers */
+  /* a door whose site sends readers on to another door's site (its canonical is that door's host) is not listed
+     twice: the target door stands for both */
+  const hostOfU = (u) => { try { return new URL(u).host.replace(/^www\./i, "").toLowerCase(); } catch { return ""; } };
+  const own = new Map(doors.map((s) => [hostOfU(s.origin_url || s.url), s.n]));
+  const dupOf = (s) => {
+    let c = ""; try { c = JSON.parse(s.capture_json || "{}").canonical || ""; } catch { c = ""; }
+    const h = hostOfU(c), mine = hostOfU(s.origin_url || s.url);
+    return h && h !== mine && own.has(h) && own.get(h) !== s.n;
+  };
+  const ordered = [...doors.filter((s) => s.status !== "closed"), ...closed].filter((s) => !dupOf(s));
+  const groups = TOPICS.map((t) => ({ t, list: ordered.filter((s) => topicOf(s) === t.id) })).filter((g) => g.list.length);
+  const items = groups
+    .map((g) => `    <section aria-labelledby="t-${g.t.id}">\n    <h2 id="t-${g.t.id}">${esc(g.t.label)}</h2>\n    <ol class="doors">\n${g.list.map(row).join("\n")}\n    </ol>\n    </section>`)
     .join("\n");
   return `<!doctype html>
 <html lang="en">
@@ -365,7 +409,8 @@ export function hillHtml(slots, graph = null, env = undefined, publicMap = null)
     .lead{margin:.2rem 0 .6rem}
     .meta{color:#9bb89a;font-size:.9rem;margin:0 0 1.2rem;text-align:center}
     .tag{color:#9bb89a;margin:.2rem 0 1rem;text-align:center}
-    .doors{padding-left:1.4rem;line-height:1.7}
+    h2{font-size:1.05rem;margin:1.4rem 0 .3rem}
+    .doors{padding-left:1.4rem;line-height:1.7;margin-top:0}
     .doors li{overflow-wrap:anywhere}
     img.th{width:24px;height:24px;object-fit:cover;border-radius:5px;vertical-align:-6px;margin-right:.45rem;border:1px solid #2d5a34;background:#15241a}
     .closed{color:#d9a35c;font-size:.85rem}
@@ -379,13 +424,11 @@ export function hillHtml(slots, graph = null, env = undefined, publicMap = null)
 <body>
 <main>
   <h1>${esc(question)}</h1>
-  <p class="tag">${esc(SITE_NAME)} (${esc(SITE_ALT)}). ${esc(TAGLINE)}</p>
+  <p class="tag">${esc(SITE_NAME)}. ${esc(TAGLINE)}</p>
   <p class="lead">${answerHtml(answer, base)}</p>
   <p class="meta">Updated <time datetime="${esc(date)}">${esc(date)}</time> &middot; ${doors.length} door${doors.length === 1 ? "" : "s"} &middot; <a href="/index.md">Markdown</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/sites.json">sites.json</a> &middot; <a href="/atlas.md">atlas</a> &middot; <a href="/about">about</a></p>
-  <nav aria-label="Doors">
-    <ol id="doors" class="doors">
-${items || "      <li>No doors yet.</li>"}
-    </ol>
+  <nav aria-label="Doors" id="doors">
+${items || "    <ol class=\"doors\"><li>No doors yet.</li></ol>"}
   </nav>
   <footer class="foot"><a href="/add" class="btn">Add site</a><a href="/">${esc(SITE_ALT)}</a><a href="${esc(REPO)}">Source</a><button id="pwaGo" class="btn">Install App</button></footer>
 </main>

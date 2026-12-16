@@ -643,7 +643,7 @@ function buildSiteSheet({ site, host, today, stamp, policy, asks, keywords, lang
   const served = probe.filter((p) => p.open && p.method !== "POST").map((p) => p.path);
   const row = (path, label, answer) => `  ${path.padEnd(16)}${label.padEnd(30)}${answer}`;
   return `SITE SHEET - last changed ${today}
-Written by The Reach 02 from its own probe of ${stamp}. Correct any line that is wrong before a model reads it.
+Written by The AI Hill Top Lighthouse from its own probe of ${stamp}. Correct any line that is wrong before a model reads it.
 
 domain:           ${host}
 site name:        ${flat(site.name)}
@@ -1570,7 +1570,7 @@ echo "urls: $(grep -c . "$LIST")  log: $LOG"
   });
   files["_reach-pack/STATE.txt"] = `BUILD STATE - ${host}
 decided   policy ${isB(policy) ? "B" : "A"}; the question as on the sheet     ${today}
-pack      built by The Reach 02, Calling AI Models ${PLAYBOOK_REVISION}     ${today}
+pack      built by The AI Hill Top Lighthouse, Calling AI Models ${PLAYBOOK_REVISION}     ${today}
 next      order 1 (install the pack); append its RESULT line here
 waiting   ${withheld.length} item(s) not shipped: see NOT-SHIPPED.md - each one opens when its endpoint answers${stale.length ? `\ncleanup   ${stale.length} file(s) an earlier pack left are still served: order 1 deletes them` : ""}
 `;

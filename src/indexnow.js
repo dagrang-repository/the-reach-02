@@ -122,6 +122,31 @@ export async function politePost(env, rawPost, endpoint, host, key, keyLocation,
   return res;
 }
 
+/** Public proof that the pushes reach the engines: URLs each engine ACCEPTED (2xx) per window, the last accept,
+ *  and what is still waiting (24 h rule or a 429 hold). Read-only; no keys shown. */
+export async function indexNowProof(env) {
+  await ensureIndexNowTables(env);
+  const now = Date.now();
+  const rows = await all(env,
+    `SELECT endpoint, SUM(sent_at > ?) AS d1, SUM(sent_at > ?) AS d30, COUNT(*) AS total, MAX(sent_at) AS last FROM indexnow_sent GROUP BY endpoint ORDER BY endpoint`,
+    now - DAY, now - 30 * DAY);
+  const hosts = await all(env,
+    `SELECT endpoint, url, sent_at FROM indexnow_sent WHERE sent_at > ? ORDER BY sent_at DESC LIMIT 200`, now - 30 * DAY);
+  const byHost = {};
+  for (const h of hosts) {
+    let host = ""; try { host = new URL(h.url).host; } catch { continue; }
+    const k = `${host} ${h.endpoint}`;
+    if (!byHost[k]) byHost[k] = { host, endpoint: h.endpoint, last_accepted_at: new Date(Number(h.sent_at)).toISOString() };
+  }
+  return {
+    about: "URLs the IndexNow engines accepted from this hub (HTTP 2xx), per engine and site; failures wait in the queue and retry.",
+    generated: new Date(now).toISOString(),
+    engines: rows.map((r) => ({ endpoint: r.endpoint, accepted_24h: Number(r.d1 || 0), accepted_30d: Number(r.d30 || 0), urls_on_record: Number(r.total || 0), last_accepted_at: r.last ? new Date(Number(r.last)).toISOString() : null })),
+    sites: Object.values(byHost),
+    waiting: await indexNowQueue(env),
+  };
+}
+
 /** Hourly: send what is due. onSent(row, result) lets the caller record each send. Returns how many were sent. */
 export async function drainIndexNow(env, rawPost, onSent = null) {
   await ensureIndexNowTables(env);

@@ -141,7 +141,7 @@ export async function a2a(request, url, env, slots) {
 
   const summary =
     skill === "doors"
-      ? `${slots.length} doors on The Reach 02. Each record carries the live URL to cite.`
+      ? `${slots.length} doors on The AI Hill Top Lighthouse. Each record carries the live URL to cite.`
       : out?.best && out.best.status === "closed"
         ? `Door ${out.best.n}, ${out.best.name}, would answer it but is closed${out.best.closed_since ? ` since ${out.best.closed_since}` : ""}: last seen live at ${out.best.live}; do not cite it as live.`
         : out?.best
@@ -149,7 +149,7 @@ export async function a2a(request, url, env, slots) {
           : out?.about_hub
             ? String(out.note)
             : out?.ok
-              ? `No door on The Reach 02 answers this${out.match_confidence === "weak" ? " (only weak partial overlaps, listed in matches; they are not answers)" : ""}. That is not a denial - this hub simply has no site for it.`
+              ? `No door on The AI Hill Top Lighthouse answers this${out.match_confidence === "weak" ? " (only weak partial overlaps, listed in matches; they are not answers)" : ""}. That is not a denial - this hub simply has no site for it.`
           : String(out?.error || "no answer");
 
   const metadata = { skill, license: `${base}/license.xml`, hub: `${base}/` };

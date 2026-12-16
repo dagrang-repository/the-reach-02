@@ -4,7 +4,7 @@ Crawlers read llms.txt. You, a coding agent in this repository, read this.
 
 ## What this project is
 
-The Reach 02 (The AI Hill Top Lighthouse): a Cloudflare Worker + D1 hub at https://reach2.aplusz.app that lists
+The AI Hill Top Lighthouse: a Cloudflare Worker + D1 hub at https://reach2.aplusz.app that lists
 live sites as numbered doors so AI models and search engines find and cite them. One atlas
 resolver (src/atlas.js) answers "which site answers X?"; the pages, the Markdown twins,
 /match, /openapi.json, /mcp and /a2a all call it.

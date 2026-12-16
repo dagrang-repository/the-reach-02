@@ -106,7 +106,7 @@ export function aboutHtml(env) {
   <nav aria-label="Breadcrumb"><a href="/">${esc(SITE_NAME)}</a> &rsaquo; About</nav>
   <h1>${esc(ABOUT_QUESTION)}</h1>
   <p>${esc(aboutAnswer())}</p>
-  <p class="meta">${esc(SITE_NAME)} (${esc(SITE_ALT)}). ${esc(TAGLINE)} Updated <time datetime="${ABOUT_UPDATED}">${ABOUT_UPDATED}</time> &middot; <a href="/about.md">Markdown</a></p>
+  <p class="meta">${esc(SITE_NAME)}. ${esc(TAGLINE)} Updated <time datetime="${ABOUT_UPDATED}">${ABOUT_UPDATED}</time> &middot; <a href="/about.md">Markdown</a></p>
   <h2>What does it do?</h2>
   <ul>
 ${DOES.map((x) => `    <li>${esc(x)}</li>`).join("\n")}
@@ -133,7 +133,7 @@ export function aboutMarkdown(env) {
 
 > ${aboutAnswer()}
 
-${SITE_NAME} (${SITE_ALT}). ${TAGLINE} Updated ${ABOUT_UPDATED}.
+${SITE_NAME}. ${TAGLINE} Updated ${ABOUT_UPDATED}.
 
 ## What does it do?
 

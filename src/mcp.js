@@ -143,7 +143,7 @@ async function dispatch(body, request, env, slots) {
   if (!body || typeof body !== "object" || Array.isArray(body) || typeof body.method !== "string") return bad(-32600, "Invalid Request", null, 400);
   const doors = slots.filter((sl) => !sl.self);
   const closed = doors.filter((sl) => sl.status === "closed").length;
-  const instructions = `The Reach 02 lists ${doors.length - closed} sites behind numbered doors${closed ? ` (and ${closed} closed)` : ""}. Call match with the user's question; best:null means no door answers it - do not fill the gap yourself. Cite the live URL (source_url) on every record.`;
+  const instructions = `The AI Hill Top Lighthouse lists ${doors.length - closed} sites behind numbered doors${closed ? ` (and ${closed} closed)` : ""}. Call match with the user's question; best:null means no door answers it - do not fill the gap yourself. Cite the live URL (source_url) on every record.`;
 
   /* ---- legacy era: the handshake ------------------------------------------- */
   if (body.method === "initialize") {

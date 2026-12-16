@@ -101,6 +101,23 @@ try {
     $tok = Unprotect-Value $cfg.admin; $script:u = Unprotect-Value $cfg.user; $script:p = Unprotect-Value $cfg.pass
     $script:hdr = @{ authorization = "Bearer $tok" }
   }
+  # verify pass: an item Wikidata has deleted is reported once, so the hub stops naming it and never recreates it
+  try {
+    $wj = Invoke-RestMethod -Uri "$hub/wikidata.json" -UserAgent $ua -TimeoutSec 60
+    $live = @($wj.items | Where-Object { $_.qid -match '^Q\d+$' })
+    for ($i = 0; $i -lt $live.Count; $i += 50) {
+      $chunk = $live[$i..([Math]::Min($i + 49, $live.Count - 1))]
+      $ids = ($chunk | ForEach-Object { $_.qid }) -join "|"
+      $g = Invoke-RestMethod -Uri "${api}?action=wbgetentities&ids=$ids&props=info&format=json" -UserAgent $ua -TimeoutSec 60
+      foreach ($c in $chunk) {
+        $e = $g.entities.($c.qid)
+        if ($e -and ($e.PSObject.Properties.Name -contains "missing")) {
+          Send-Record $c.n "qid=$($c.qid)&action=deleted" | Out-Null
+          Write-Log "#$($c.n) $($c.qid) deleted on Wikidata - hub told"; $summary += "#$($c.n) $($c.qid) deleted"
+        }
+      }
+    }
+  } catch { Write-Log "verify pass skipped: $($_.Exception.Message)" }
   $script:ws = $null
   $stuck = @{}     # door numbers that already failed this run — never serve the same one twice
   for ($k = 0; $k -lt 12; $k++) {

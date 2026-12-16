@@ -479,6 +479,14 @@ export async function recordResult(env, slot, { qid, action, statements, detail 
     return { ok: true, n: slot.n, action: "reset" };
   }
   if (!/^Q\d+$/.test(String(qid || ""))) return { ok: false, n: slot.n, action: "bad-qid" };
+  if (action === "deleted") {
+    /* the item no longer exists on Wikidata: stop naming it anywhere, and never create it again (the qid stays,
+       so the create queue skips this door) */
+    await saveState(env, slot.id, { qid, label: view.name, status: "deleted", attempts: prev?.attempts || 0, detail: "item deleted on Wikidata", synced_at: nowIso(), created_at: prev?.created_at || null });
+    await recordChange(env, { kind: "wikidata", siteId: slot.id, url: `https://www.wikidata.org/wiki/${qid}`, detail: `#${slot.n} ${view.name} ${qid} deleted on Wikidata - no longer listed` }).catch(() => null);
+    await announceReachFeed(env).catch(() => null);
+    return { ok: true, n: slot.n, qid, action: "deleted" };
+  }
   if (action === "i18n") {
     await saveState(env, slot.id, { qid, label: view.name, status: "i18n_done", attempts: prev?.attempts || 0, detail: detail || "localized", synced_at: nowIso(), created_at: prev?.created_at || nowIso() });
     await recordChange(env, { kind: "wikidata", siteId: slot.id, url: `https://www.wikidata.org/wiki/${qid}`, detail: `#${slot.n} ${view.name} ${qid} ${detail || "localized"}` }).catch(() => null);

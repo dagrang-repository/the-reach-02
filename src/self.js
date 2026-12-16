@@ -71,6 +71,7 @@ export const SELF_OPEN = new Set([
   "/feed.json",
   "/status.json",
   "/crawlers.json",
+  "/indexnow.json",
   "/api/oembed",
   "/ai-catalog.json",
   "/.well-known/llms.txt",

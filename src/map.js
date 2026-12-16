@@ -160,7 +160,7 @@ export function hubLlmsTxt(slots, base) {
     `- [Sitemap](${base}/sitemap.xml): every door page; the twins and these machine files are in ${base}/sitemap-md.xml`,
     `- [Full brief](${base}/llms-full.txt): every door in full, resolution rules, fields, citation format`,
   ];
-  return `# The AI Hill Top Lighthouse (The Reach 02)
+  return `# The AI Hill Top Lighthouse
 
 > ${hubSummary(slots, base)}
 
@@ -189,6 +189,7 @@ ${termsLines(base, `${base}/llms-full.txt#citation`).join("\n")}
 - [API catalog](${base}/.well-known/api-catalog): RFC 9727 linkset of the service descriptions
 - [Status](${base}/status.json): is the hub up, how many doors, the last sweep verdict
 - [Crawler visits](${base}/crawlers.json): which AI and search crawlers read this hub, verified against their published ranges
+- [IndexNow proof](${base}/indexnow.json): URLs each IndexNow engine accepted from this hub, per engine and site, and what is waiting
 - [Feed](${base}/feed.xml): door changes as Atom; JSON Feed at ${base}/feed.json
 - [Security](${base}/.well-known/security.txt): where to report a vulnerability
 `;
@@ -224,7 +225,7 @@ export function hubLlmsFull(slots, base, rules = "") {
   const example = a && b && a !== b
     ? `Two questions, two doors: "${one_line(doorAsks(a)[0])}" is door ${a.n} (${one_line(a.name)}); "${one_line(doorAsks(b)[0])}" is door ${b.n} (${one_line(b.name)}). A door answers the questions its own site declares, not its neighbour's: ask /match for each question, never reuse an earlier answer.`
     : "A door answers the questions its own site declares, not its neighbour's: ask /match for each question, never reuse an earlier answer.";
-  return `# The AI Hill Top Lighthouse (The Reach 02) - full brief
+  return `# The AI Hill Top Lighthouse - full brief
 
 > ${hubSummary(slots, base)}
 
@@ -321,7 +322,7 @@ export async function rebuildReachMap(env) {
      and the fallback; /llms.txt itself is rendered from the same function on every request. */
   const llms = hubLlmsTxt(all_, base);
 
-  const structure = `# The AI Hill Top Lighthouse (The Reach 02) site structure
+  const structure = `# The AI Hill Top Lighthouse site structure
 Grows when a site is added. Separate from robots.txt.
 
 ## Numbers

@@ -1,3 +1,4 @@
+import { repairMojibake } from "./util.js";
 /** seo.js — the INPUT grammar for every title, H1, first paragraph, meta description and OG/X block the hub
  *  renders (home, door pages, twins). PART 21.1-21.2 of the playbook: own one question per page, say it in the
  *  title, generate the rest from it. Nobody hand-edits a title; change the grammar here instead.
@@ -11,7 +12,7 @@
  */
 
 export const SITE_NAME = "The AI Hill Top Lighthouse";
-export const SITE_ALT = "The Reach 02";
+export const SITE_ALT = "The AI Hill Top Lighthouse";
 export const TAGLINE = "Nothing you build ever starts invisible again.";
 export const REPO = "https://github.com/dagrang-repository/the-reach-02";
 export const WEBSUB_HUB = "https://pubsubhubbub.appspot.com/";
@@ -284,7 +285,7 @@ export function homeAnswer(count, base, extras = {}) {
 
 /** The questions the origin itself declares it answers (slot.asks: its own llms.txt lines, never a paraphrase). */
 export function doorAsks(slot) {
-  return Array.isArray(slot?.asks) ? slot.asks.filter((q) => typeof q === "string" && q.trim()) : [];
+  return Array.isArray(slot?.asks) ? slot.asks.filter((q) => typeof q === "string" && q.trim()).map((q) => repairMojibake(q)) : [];
 }
 
 /** The <title> of a door: the site's NAME first (unique, what people search), then its own question or answer

@@ -919,7 +919,7 @@ export async function matchResult(env, q) {
   // weak matches are gaps too, with the door they leaned to (read back by /v1/briefs leaning_gaps)
   if (!best && !meta) await recordGap(env, ranked[0] ? `${query.slice(0, 100)} ~> #${ranked[0].n}` : query);
   const note = meta
-    ? `This question is about the hub itself: The Reach 02 is a directory of sites, not an answer. Browse the doors at ${base}/ or ${base}/sites.json, or ask match with the user's own question.`
+    ? `This question is about the hub itself: The AI Hill Top Lighthouse is a directory of sites, not an answer. Browse the doors at ${base}/ or ${base}/sites.json, or ask match with the user's own question.`
     : best && best.status === "closed"
       ? `Door ${best.n} is closed${best.closed_since ? ` since ${best.closed_since}` : ""}: last seen live; do not cite it as live.`
       : best

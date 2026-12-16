@@ -108,7 +108,7 @@ async function addSite(env, input) {
   const announced = await pingReachMesh(env, await reachAnnounceItems(env, slots), uid("paid")).catch(() => null);
   if (announced?.doors_changed) await announceReachFeed(env).catch(() => null);
   await rebuildAtlas(env, [await one(env, "SELECT * FROM sites WHERE id = ?", id)]).catch(() => null);
-  const slot = slots.find((s) => s.url === site.url) || null;
+  const slot = slots.find((s) => (s.origin_url || s.url) === site.url) || null;
   return { site_id: id, door_n: slot ? slot.n : null, key_ok: !!keyCheck.ok };
 }
 

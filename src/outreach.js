@@ -348,5 +348,5 @@ export function catalogFromSlots(slots, env = null) {
 }
 
 export function changesTxt(rows) {
-  return ["# The Reach 02 changes", "", ...rows.map((r) => `- ${r.created_at}  ${r.kind}  ${r.url || ""}  ${r.detail || ""}`)].join("\n");
+  return ["# The AI Hill Top Lighthouse changes", "", ...rows.map((r) => `- ${r.created_at}  ${r.kind}  ${r.url || ""}  ${r.detail || ""}`)].join("\n");
 }

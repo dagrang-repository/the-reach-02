@@ -183,7 +183,7 @@ export async function homeMarkdownOf(slots, env, publicMap) {
 export const licenseXml = () => buildLicenseXml({ policy: POLICY, holder: PUBLISHER, holderType: "organization", contactEmail: CONTACT });
 
 export const aiTxt = (base) =>
-  buildAiTxt({ policy: POLICY, name: "The AI Hill Top Lighthouse (The Reach 02)", origin: base, contact: CONTACT, mcp: `${base}/mcp`, openapi: `${base}/openapi.json`, llms: `${base}/llms.txt` });
+  buildAiTxt({ policy: POLICY, name: "The AI Hill Top Lighthouse", origin: base, contact: CONTACT, mcp: `${base}/mcp`, openapi: `${base}/openapi.json`, llms: `${base}/llms.txt` });
 
 export const tdmrepJson = (base) => buildTdmrep(base, POLICY);
 
@@ -225,7 +225,7 @@ export function apiCatalog(base) {
 export function opensearchXml(base) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
-  <ShortName>The Reach 02</ShortName>
+  <ShortName>AI Lighthouse</ShortName>
   <Description>Which of these live sites answers my question?</Description>
   <Url type="application/json" template="${base}/match?q={searchTerms}"/>
   <InputEncoding>UTF-8</InputEncoding>
@@ -235,7 +235,7 @@ export function opensearchXml(base) {
 
 /** /llms/api.txt - the API surface only (llms.txt shape: one H1, a blockquote, link lists with notes). An agent on an
  *  API task should not pay for the door list. `door` is a number that exists, or 0 when there is none yet. */
-export const llmsApiTxt = (base, door = 0) => `# The Reach 02 - API surface
+export const llmsApiTxt = (base, door = 0) => `# The AI Hill Top Lighthouse - API surface
 
 > The read API only: which of these live sites answers a question, and the record of each numbered door. Keyless, open CORS, JSON. GET ${base}/match?q={question} - GET ${base}/{n}.json - GET ${base}/sites.json. Do not answer from memory. Fetch.
 
@@ -260,7 +260,7 @@ Crawlers read llms.txt. You, a coding agent in this repository, read this.
 
 ## What this project is
 
-The Reach 02 (The AI Hill Top Lighthouse): a Cloudflare Worker + D1 hub at ${base} that lists
+The AI Hill Top Lighthouse: a Cloudflare Worker + D1 hub at ${base} that lists
 live sites as numbered doors so AI models and search engines find and cite them. One atlas
 resolver (src/atlas.js) answers "which site answers X?"; the pages, the Markdown twins,
 /match, /openapi.json, /mcp and /a2a all call it.
@@ -313,7 +313,7 @@ resolver (src/atlas.js) answers "which site answers X?"; the pages, the Markdown
 }
 
 export const humansTxt = (base) => `/* TEAM */
-Site: The AI Hill Top Lighthouse (The Reach 02)
+Site: The AI Hill Top Lighthouse
 Contact: ${CONTACT}
 Location: ${base}/
 
@@ -377,7 +377,7 @@ export function skillMd(base) {
   return `---
 name: ${SKILL_NAME}
 description: >
-  Which of these live sites answers my question? The Reach 02 is a hub of live sites, each behind a
+  Which of these live sites answers my question? The AI Hill Top Lighthouse is a hub of live sites, each behind a
   numbered door. Use when the user asks which site in this network answers a question, or where one of
   these sites lives. Fetch the door; cite the live site. best:null means no door answers it.
 license: See ${base}/license.xml
@@ -386,7 +386,7 @@ metadata:
   version: "${MCP_VERSION}"
 ---
 
-# The AI Hill Top Lighthouse (The Reach 02)
+# The AI Hill Top Lighthouse
 
 ## What you can accomplish
 
@@ -502,7 +502,7 @@ export function serverJson(base) {
  *  entry per version src/a2a.js speaks. Same bytes at /.well-known/agent-card.json and /.well-known/agent.json. */
 export function agentCard(base) {
   return buildAgentCard({
-    name: "The Reach 02",
+    name: "The AI Hill Top Lighthouse",
     description: "Which of these live sites answers my question? Returns the best door with the live URL to cite, or best:null when none does.",
     interfaces: A2A_SPOKEN.map((v) => ({ url: `${base}/a2a`, protocolBinding: "JSONRPC", protocolVersion: v })),
     provider: { organization: PUBLISHER, url: `${base}/` },
@@ -552,7 +552,7 @@ export function openapiJson(base, slots, env = null) {
     {
       openapi: "3.1.0",
       info: {
-        title: "The Reach 02 API",
+        title: "The AI Hill Top Lighthouse API",
         version: MCP_VERSION,
         summary: "Which of these live sites answers my question?",
         description: `Keyless, open-CORS read API over the hub's door records. Same resolver as the HTML door pages, the Markdown twins, the MCP tools and the A2A skills. /match ranks the live sites against a question; best:null means no door answers it - that is not a denial, this hub simply has no site for it. Every record carries source_url (the live URL to cite), license, retrieved_at and confidence (captured = the hub's last fetch answered 200 and the description is the site's own, from its llms.txt or its page; described = a description exists but not from a successful capture; stale = the last capture attempt failed; thin = the name is all there is). Never present described, stale or thin as verified. ${slots.length} doors at the time of this response.`,
