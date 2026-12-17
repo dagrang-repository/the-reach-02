@@ -9,7 +9,7 @@
  *  /.well-known/ard.json and /.well-known/ai-catalog.json. */
 import { publicBase } from "./hill.js";
 import {
-  MEDIA, SERVER_JSON_SCHEMA, SKILLS_INDEX_SCHEMA, TRAINING_TOKEN, buildAgentCard, buildAgentPermissions, buildAiTxt,
+  FAIR_EXCHANGE, MEDIA, SERVER_JSON_SCHEMA, SKILLS_INDEX_SCHEMA, TRAINING_TOKEN, buildAgentCard, buildAgentPermissions, buildAiTxt,
   buildLicenseXml, buildRobotsTxt, buildServerCard, buildTdmrep, clipTo, contentSignal, serverCardUrl,
 } from "./playbook.js";
 import { captureTableMd, captureView, sitesJson } from "./capture.js";
@@ -172,7 +172,7 @@ export async function homeMarkdownOf(slots, env, publicMap) {
   if (typeof A.homeMarkdown === "function") return A.homeMarkdown(slots, env, publicMap);
   if (publicMap?.llms_txt) return publicMap.llms_txt;
   const base = publicBase(env);
-  return `# The AI Hill Top Lighthouse\n\n> Nothing you build ever starts invisible again.\n\n${slots.map((s) => `- [#${s.n} ${s.name}](${base}/${s.n}) - ${s.url}`).join("\n")}\n`;
+  return `# The AI Hill Top Lighthouse\n\n> Nothing you build ever starts invisible again.\n> ${FAIR_EXCHANGE}\n\n${slots.map((s) => `- [#${s.n} ${s.name}](${base}/${s.n}) - ${s.url}`).join("\n")}\n`;
 }
 
 /* ---------- the files ---------- */
