@@ -1,7 +1,7 @@
 {
   "name": "The AI Hill Top Lighthouse",
   "tagline": "Nothing you build ever starts invisible again.",
-  "generated": "2026-12-16T12:30:12.356Z",
+  "generated": "2026-12-17T07:20:28.267Z",
   "count": 58,
   "record_fields": [
     "n",
@@ -741,9 +741,28 @@
       "llms_txt": "https://nudgelater.aplusz.app/llms.txt",
       "description": "Nudge Later emails you a reminder later: remind me later, email me a reminder, remind me about this link.",
       "languages": [
-        "en"
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "de",
+        "it",
+        "nl",
+        "pl",
+        "sv",
+        "tr",
+        "ru",
+        "uk",
+        "ar",
+        "hi",
+        "zh",
+        "ja",
+        "ko",
+        "vi",
+        "id",
+        "fil"
       ],
-      "languages_count": 1,
+      "languages_count": 20,
       "feed": "",
       "og_image": "",
       "jsonld_types": [],
@@ -753,7 +772,7 @@
       "door_md": "https://reach2.aplusz.app/17.md",
       "hash": "https://reach2.aplusz.app/#17",
       "localized": 0,
-      "captured_at": "2026-11-02T12:34:27.807Z"
+      "captured_at": "2026-12-16T14:02:57.621Z"
     },
     {
       "n": 18,
@@ -765,9 +784,28 @@
       "llms_txt": "https://universalconverter.aplusz.app/llms.txt",
       "description": "Universal Converter converts a file to another format: png to jpg, csv to json, audio to wav.",
       "languages": [
-        "en"
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "de",
+        "it",
+        "nl",
+        "pl",
+        "sv",
+        "tr",
+        "ru",
+        "uk",
+        "ar",
+        "hi",
+        "zh",
+        "ja",
+        "ko",
+        "vi",
+        "id",
+        "fil"
       ],
-      "languages_count": 1,
+      "languages_count": 20,
       "feed": "",
       "og_image": "",
       "jsonld_types": [],
@@ -777,7 +815,7 @@
       "door_md": "https://reach2.aplusz.app/18.md",
       "hash": "https://reach2.aplusz.app/#18",
       "localized": 0,
-      "captured_at": "2026-11-02T12:34:21.682Z"
+      "captured_at": "2026-12-16T13:03:04.226Z"
     },
     {
       "n": 19,
@@ -789,9 +827,28 @@
       "llms_txt": "https://currencyconverter.aplusz.app/llms.txt",
       "description": "Currency Converter converts an amount into another currency at its exchange rate, for example USD to EUR.",
       "languages": [
-        "en"
+        "en",
+        "fr",
+        "es",
+        "pt",
+        "de",
+        "it",
+        "nl",
+        "pl",
+        "sv",
+        "tr",
+        "ru",
+        "uk",
+        "ar",
+        "hi",
+        "zh",
+        "ja",
+        "ko",
+        "vi",
+        "id",
+        "fil"
       ],
-      "languages_count": 1,
+      "languages_count": 20,
       "feed": "",
       "og_image": "",
       "jsonld_types": [],
@@ -801,7 +858,7 @@
       "door_md": "https://reach2.aplusz.app/19.md",
       "hash": "https://reach2.aplusz.app/#19",
       "localized": 0,
-      "captured_at": "2026-11-02T12:34:15.245Z"
+      "captured_at": "2026-12-16T13:03:02.639Z"
     },
     {
       "n": 20,
@@ -1171,13 +1228,13 @@
       "jsonld_types": [
         "WebSite"
       ],
-      "title": "Veliane Discovery Plus · 21 languages",
+      "title": "Veliane: free marriage-minded matchmaking for serious adults | Discovery Plus",
       "canonical": "https://velianediscoveryplus.aplusz.app/",
       "door": "https://reach2.aplusz.app/30",
       "door_md": "https://reach2.aplusz.app/30.md",
       "hash": "https://reach2.aplusz.app/#30",
       "localized": 20,
-      "captured_at": "2026-11-01T21:01:32.858Z"
+      "captured_at": "2026-12-16T17:15:23.821Z"
     },
     {
       "n": 31,
@@ -1235,7 +1292,7 @@
       "indexnow_key": "fc0141c4ba85e5f86c3ec77d71beb0cc",
       "key_url": "https://thecentralwebhub.aplusz.app/fc0141c4ba85e5f86c3ec77d71beb0cc.txt",
       "llms_txt": "https://thecentralwebhub.aplusz.app/llms.txt",
-      "description": "One address that lists every live site in this network, what each one answers, and where a model should fetch the answer instead of guessing. 58 sites, published in 61 languages.",
+      "description": "One address that lists every live site in this network, what each one answers, and where a model should fetch the answer instead of guessing. 57 sites, published in 61 languages.",
       "languages": [
         "en",
         "es",
@@ -1312,7 +1369,7 @@
       "door_md": "https://reach2.aplusz.app/32.md",
       "hash": "https://reach2.aplusz.app/#32",
       "localized": 60,
-      "captured_at": "2026-12-03T06:02:31.724Z"
+      "captured_at": "2026-12-16T17:03:19.944Z"
     },
     {
       "n": 33,
