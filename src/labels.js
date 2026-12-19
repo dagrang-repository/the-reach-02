@@ -1,0 +1,70 @@
+/** labels.js - what each site does, in one short line a visitor understands at a glance. Keyed by host, so a label
+ *  can never land on another site's door. Used for the home list, the door's H1 and title, and the neighbour links
+ *  (src/seo.js doorLabel). A site missing here keeps the question it publishes itself. Edit a line, push, done. */
+export const LABELS = {
+  "globewarn.com": "disaster warnings for the whole world, in one place",
+  "urgentvisa.org": "do you need a visa, what it costs, how long it takes",
+  "dumaguete.uk": "places, map and local guide for Dumaguete City",
+  "securesvault.com": "watches, phones and gadgets, shipped worldwide",
+  "veliane.org": "serious matchmaking for people who want marriage",
+  "givenepal.org": "donate direct to checked recipients in Nepal",
+  "letsmeethere.aplusz.app": "plan a meet-up and send it in one link",
+  "manila.uk": "a guide to 28,000 places across Metro Manila",
+  "aplusz.app": "the cheapest fare and the best day to book",
+  "thewheel.aplusz.app": "spin to pick a winner from any list",
+  "dictionary.aplusz.app": "word meanings in your own language",
+  "thesearch.aplusz.app": "one clean answer, in any language",
+  "onelife-66u.pages.dev": "see your Life in weeks",
+  "allproblemssolved.aplusz.app": "clear answers to everyday problems",
+  "thecheapest.aplusz.app": "find the country where it costs least",
+  "nudgelater.aplusz.app": "email yourself a reminder",
+  "universalconverter.aplusz.app": "turn a file into another format",
+  "currencyconverter.aplusz.app": "convert any amount between currencies",
+  "stopgambling.aplusz.app": "daily help to stop gambling",
+  "relaxmyclock.aplusz.app": "a calm clock with sleep sounds",
+  "makemerich.aplusz.app": "one small money habit a day, by email",
+  "myassistant.aplusz.app": "an AI assistant on your own API key",
+  "stopsmoking.aplusz.app": "daily help to quit smoking",
+  "loseweight.aplusz.app": "daily help to lose weight with better habits",
+  "findmeapartner.aplusz.app": "get clear on the Life partner you want",
+  "mykaraoke.aplusz.app": "type a song and sing it full screen",
+  "myassistantappsupport.aplusz.app": "help and answers for My Assistant",
+  "bicyclerental-dumaguete.aplusz.app": "rent a mountain bike by the hour, day or week",
+  "velianediscoveryplus.aplusz.app": "how Veliane matchmaking works",
+  "dumaguete-extension.aplusz.app": "living in or visiting Dumaguete, answered",
+  "thecentralwebhub.aplusz.app": "every site in this network, in one place",
+  "hammockproject.dumaguete.uk": "sleep under the trees in Negros Oriental",
+  "fortuneheir.aplusz.app": "virtual money only, 18+",
+  "poolgame.aplusz.app": "play eight-ball free in your browser",
+  "wepushyoursitetotheworld.aplusz.app": "check how ready your site is for people and AI",
+  "thesecret.aplusz.app": "by invitation; get your code here",
+  "teachmeanything.aplusz.app": "learn any subject in 100 lessons",
+  "singlesreadytomingle.aplusz.app": "marriage-minded matchmaking in your city",
+  "myassistantformale.aplusz.app": "a private AI assistant, ready to use",
+  "myassistantforfemale.aplusz.app": "a private AI assistant, ready to use",
+  "jensenalice.aplusz.app": "the latest news about them",
+  "mynewsreader.aplusz.app": "today's top news in your language",
+  "myphotomagazine.aplusz.app": "turn your photos into a page-turning magazine",
+  "timepasspuzzlehub.aplusz.app": "14 free puzzle games, nothing to install",
+  "shootthem.aplusz.app": "a shooting game with 100 levels",
+  "verge-heights.pages.dev": "every app we make, in one place",
+  "pass.aplusz.app": "one subscription for Pro in every app",
+  "fixmypc.aplusz.app": "one-press fixes for computer problems",
+  "seller2buyer.aplusz.app": "a marketplace where every seller is ID-checked",
+  "writer2reader.aplusz.app": "free stories, and you can pay the writer directly",
+  "mypartytv.aplusz.app": "party quiz and photo wall on your TV",
+  "socialgroupgames.aplusz.app": "12 party games on one phone",
+  "journal.dagrang.workers.dev": "a short article about every site here",
+  "ludobigscreen.aplusz.app": "the board on your TV, phones as controllers",
+  "mykaraoketv.aplusz.app": "karaoke on your TV, your phone is the remote",
+  "missionforhire.aplusz.app": "a real person goes there for you and sends proof",
+  "ineedhelp.aplusz.app": "find local help, or offer yours",
+};
+
+export function labelFor(url) {
+  try {
+    return LABELS[new URL(url).host.replace(/^www\./i, "").toLowerCase()] || "";
+  } catch {
+    return "";
+  }
+}

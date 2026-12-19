@@ -12,7 +12,9 @@ import { publicExtra } from "./public-extra.js";
 import { isSelfUrl } from "./self.js";
 import { handleAtlas, handleBriefs, listGaps, rebuildAtlas } from "./atlas.js";
 import { doorNumberState, ensureDoorNumbers, hillHtml, numberedSites, publicBase } from "./hill.js";
-import { DEFAULT_MACHINE_ENTRIES, hubLlmsTxt, networkSitemapsJson, rebuildReachMap, sitemapDoorsXml, sitemapIndexXml, sitemapMachineXml, sitemapMdXml } from "./map.js";
+import { DEFAULT_MACHINE_ENTRIES, hubLlmsTxt, networkSitemapsJson, rebuildReachMap, sitemapDoorsXml, sitemapIndexXml, sitemapMachineXml, sitemapMdXml, sitemapSitesXml } from "./map.js";
+import { partyHtml, partyImage } from "./party.js";
+import { postsHtml } from "./posts.js";
 import { ABOUT_UPDATED, aboutHtml, aboutMarkdown } from "./about.js";
 import { packFileType } from "./playbook.js";
 import * as announce from "./announce.js";
@@ -151,6 +153,11 @@ async function route(request, env, url, path) {
       return tagged(hillHtml(slots, jsonLdHill(slots, env, publicMap), env, publicMap), HTML, request, { lastModified: stamp });
     }
 
+    /* for people: the page to send to a host, its share card, and the owner's post of the day (noindex, no-store) */
+    if (path === "/party") return tagged(partyHtml(slots, env), HTML, request);
+    if (path === "/party.png") return partyImage();
+    if (path === "/posts") return new Response(postsHtml(slots, env), { headers: { "content-type": HTML, "cache-control": "no-store" } });
+
     /* who is behind this: the about page and its twin. Its date is the day its text last changed. */
     if (path === "/about" || path === "/about.md") {
       const accept = request.headers.get("accept") || "";
@@ -234,6 +241,7 @@ async function route(request, env, url, path) {
       const body = path === "/sitemap-doors.xml" ? sitemapDoorsXml(slots, env, dates, stamp, aboutStamp) : sitemapMdXml(slots, env, dates, stamp, aboutStamp, entries);
       return new Response(body, { headers: { "content-type": XML } });
     }
+    if (path === "/sitemap-sites.xml") return new Response(sitemapSitesXml(slots), { headers: { "content-type": XML } });
     if (path === "/network-sitemaps.json") return json(networkSitemapsJson(slots, env));
 
     if (path === "/OPEN-DOORS.json") return json(JSON.parse(publicMap?.doors_json || "[]"));

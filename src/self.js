@@ -20,6 +20,7 @@ export function isSelfUrl(url, env) {
 export const SELF_OPEN = new Set([
   "/",
   "/index.md",
+  "/party",
   "/about",
   "/about.md",
   "/robots.txt",
@@ -60,6 +61,7 @@ export const SELF_OPEN = new Set([
   "/sitemap-doors.xml",
   "/sitemap-md.xml",
   "/sitemap-machine.xml",
+  "/sitemap-sites.xml",
   "/network-sitemaps.json",
   "/manifest.json",
   "/sw.js",

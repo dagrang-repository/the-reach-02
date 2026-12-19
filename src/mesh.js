@@ -103,7 +103,10 @@ export async function pingReachMesh(env, urlsOrItems, runId) {
   const chunks = [];
   for (let i = 0; i < urls.length; i += INDEXNOW_CHUNK) chunks.push(urls.slice(i, i + INDEXNOW_CHUNK));
   const report = [];
-  for (const endpoint of INDEXNOW_ENDPOINTS) {
+  /* one endpoint by default: IndexNow engines share every accepted URL, so posting the same URLs to all seven
+     only multiplies the load and gets the sender throttled (Bing 429s). PING_ALL_ENDPOINTS="1" restores all. */
+  const endpoints = String(env.PING_ALL_ENDPOINTS || "1") === "1" ? INDEXNOW_ENDPOINTS : [INDEXNOW_ENDPOINTS[0]];
+  for (const endpoint of endpoints) {
     let status = 0;
     let ok = chunks.length > 0;
     let detail = "";

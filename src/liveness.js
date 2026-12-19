@@ -13,6 +13,9 @@
  *   - an ok observation  -> live, fails 0, first_fail_at/closed_since null, last_ok_at = at
  *   - a failed one       -> fails + 1, first_fail_at ||= at; closed once fails >= 2 (closed_since = first_fail_at);
  *                           with fails == 1 the previous status stands (a live door stays live, flagged degraded)
+ *   - a failure that proves nothing (no answer within the time limit; a 404 from a *.workers.dev host, which
+ *     Cloudflare can answer to another Worker while visitors get the page) never closes a door on the spot: it stays
+ *     as last proven, and closes only after SILENT_FAILS unanswered probes in a row
  *   - an observation older than the row's last_verified is ignored (a late sweep never overwrites a newer probe)
  *  ok = 2xx AND (when a body was read) >= 500 bytes AND not a challenge page - see homeOk().
  */
@@ -20,6 +23,9 @@ import { all, one, run } from "./db.js";
 import { nowIso } from "./util.js";
 
 export const STATUS = { LIVE: "live", CLOSED: "closed", UNVERIFIED: "unverified" };
+
+/** Unanswered hourly probes in a row before a silent door counts as closed (three days). */
+export const SILENT_FAILS = 72;
 
 /** The least a home page body may weigh to count as a page (the sweep's own rule, tools/reachability.ps1). */
 export const MIN_HOME_BYTES = 500;
@@ -92,14 +98,21 @@ export async function recordDoorStatus(env, siteId, { http_status = null, ok = f
   } else {
     const fails = Number(prev?.fails || 0) + 1;
     const firstFail = prev?.first_fail_at || stamp;
-    const before = prev?.status || STATUS.UNVERIFIED;
+    let soft = !code && fails < SILENT_FAILS;
+    if (code === 404) {
+      const site = await one(env, "SELECT url FROM sites WHERE id = ?", siteId).catch(() => null);
+      soft = /^https?:\/\/[^/]+\.workers\.dev(?:[/:]|$)/i.test(String(site?.url || ""));
+    }
+    const proven = prev?.last_ok_at ? STATUS.LIVE : STATUS.UNVERIFIED;
+    const before = soft ? proven : prev?.status || STATUS.UNVERIFIED;
+    const shut = fails >= 2 && !soft;
     row = {
-      status: fails >= 2 ? STATUS.CLOSED : before,
+      status: shut ? STATUS.CLOSED : before,
       http_status: code,
       last_verified: stamp,
       last_ok_at: prev?.last_ok_at || null,
       first_fail_at: firstFail,
-      closed_since: fails >= 2 ? (prev?.closed_since || firstFail) : null,
+      closed_since: shut ? (prev?.closed_since || firstFail) : null,
       fails,
       source: src,
     };

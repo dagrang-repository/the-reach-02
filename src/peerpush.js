@@ -18,6 +18,13 @@ import { COPY } from "./peerpush-copy.js";
 export const SKIP_DEFAULT = "6,13,26,28,29,30,31,32,33";   // not software, duplicates, support pages (owner, Nov 3 2026)
 export const PER_DAY_DEFAULT = 3;
 export const CONTACT_EMAIL = "contact@aplusz.app";
+/* PeerPush took 10 free listings into its queue and bounced every later one (Nov 4-14 2026), so places are scarce:
+ * these doors get the next free ones, at most CLAIMS_PER_RUN tries a run, and no other new listing is created while
+ * HOLD_AT or more are still waiting for a place. */
+export const PRIORITY = [53, 27, 55, 52, 35, 10];
+const CLAIMS_PER_RUN = 5;
+const HOLD_AT = 3;
+const rank = (n) => { const i = PRIORITY.indexOf(Number(n)); return i < 0 ? PRIORITY.length + Number(n) : i; };
 const CLAIM_LIFE_DAYS = 30;            // PeerPush: the claim link expires 30 days after creation
 const TAGLINE_MAX = 60;
 const DESCRIPTION_MAX = 900;
@@ -205,11 +212,16 @@ export async function queueFor(env, { limit = 3, only = 0 } = {}) {
       claim_url: phase === "claim" ? await unseal(env, r.claim_enc) : null });
   }
 
-  // 2. new listings, door order, within today's pace
+  const waiting = items.filter((i) => i.phase === "claim").sort((a, b) => rank(a.n) - rank(b.n));
+  const held = waiting.length >= HOLD_AT;
+  items.splice(0, items.length, ...items.filter((i) => i.phase !== "claim"), ...(only ? waiting : waiting.slice(0, CLAIMS_PER_RUN)));
+
+  // 2. new listings, priority first then door order, within today's pace
   const today = new Date().toISOString().slice(0, 10);
   const madeToday = (await one(env, "SELECT COUNT(*) AS c FROM peerpush WHERE substr(created_at, 1, 10) = ?", today))?.c || 0;
   let room = Math.max(0, (only ? 1 : perDay(env)) - madeToday);
-  for (const slot of slots) {
+  for (const slot of [...slots].sort((a, b) => rank(a.n) - rank(b.n))) {
+    if (held && !only && !PRIORITY.includes(Number(slot.n))) continue;
     if (room <= 0 || items.filter((i) => i.phase === "create").length >= limit) break;
     if (only && slot.n !== only) continue;
     const prev = rows.get(slot.n);

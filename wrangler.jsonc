@@ -17,7 +17,7 @@
   "vars": {
     "BATCH_SIZE": "2",
     "BRIEFING_TTL_HOURS": "24",
-    "PING_ALL_ENDPOINTS": "1",
+    "PING_ALL_ENDPOINTS": "0",
     "REACH_PUBLIC_URL": "https://reach2.aplusz.app",
     "INDEXNOW_KEY": "414edb7f774b37ccfd3504951f3566eb",
     "AI_MODEL": "@cf/meta/llama-3.1-8b-instruct",

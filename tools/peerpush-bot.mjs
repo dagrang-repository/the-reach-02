@@ -405,7 +405,7 @@ const priced = (page) => page.locator("button, a, [role=button]").filter({ hasTe
  *  - a page showing prices (the plan page): ONLY the free option and the confirmation it opens may be pressed
  *  - success is decided by /user/products alone: the row no longer offers a launch plan and is not "Ready to launch" */
 async function planLoop(page, item, trail) {
-  let free = false, last = "";
+  let free = false, last = "", said = "";
   const slugOf = () => (page.url().match(/\/p\/([^/?#]+)\/plans/) || [])[1] || "";
   let slug = slugOf();
   for (let step = 0; step < 7; step++) {
@@ -419,7 +419,20 @@ async function planLoop(page, item, trail) {
         trail.push(["free plan", await safeClick(page, option)]);
         const dlg = await queueConfirm(page);
         trail.push(["after free", { ...(await seen(page)), opened: dlg ? dlg.dialog : "" }]);
-        if (dlg) { trail.push(["free way through", await safeClick(page, dlg.loc)]); await page.waitForTimeout(2500); }
+        if (dlg) {
+          // PeerPush answers in a message that vanishes within seconds: keep its words, they say why a place was refused
+          await page.evaluate(() => {
+            window.__reachSaid = [];
+            new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) {
+              const t = (n.innerText || n.textContent || "").trim().replace(/\s+/g, " ");
+              if (n.nodeType === 1 && t && t.length < 240) window.__reachSaid.push(t);
+            } }).observe(document.body, { childList: true, subtree: true });
+          }).catch(() => null);
+          trail.push(["free way through", await safeClick(page, dlg.loc)]);
+          await page.waitForTimeout(2500);
+          said = (await page.evaluate(() => [...new Set(window.__reachSaid || [])].slice(0, 3).join(" | ")).catch(() => "")) || "";
+          if (said) trail.push(["PeerPush said", said]);
+        }
         free = true;
         break;
       }
@@ -436,7 +449,7 @@ async function planLoop(page, item, trail) {
   const v = await rowState(page, item.name);
   trail.push(["verified on /user/products", { plan: v.plan, ready: v.ready, state: v.state, row: v.text.slice(0, 160) }]);
   const queued = v.listed && !v.plan && !v.ready;
-  return { reached: queued ? "submitted" : "claimed", free, slug, note: v.state || v.text.slice(0, 80) };
+  return { reached: queued ? "submitted" : "claimed", free, slug, note: !queued && said ? `PeerPush said: ${said.slice(0, 180)}` : v.state || v.text.slice(0, 80) };
 }
 
 /** REST status; live once PeerPush reports a published date. */

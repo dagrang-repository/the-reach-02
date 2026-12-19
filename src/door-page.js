@@ -20,6 +20,7 @@ import {
   doorDate as recordDate,
   doorPublished,
   doorHeadline,
+  doorLabel,
   doorQuestion,
   doorAnswer,
   doorImage,
@@ -159,7 +160,7 @@ export function doorHtml(slot, env, slots = null) {
   const base = publicBase(env);
   const record = captureView(slot, env, base);
   const headline = doorHeadline(slot);
-  const question = doorQuestion(slot);
+  const question = doorLabel(slot) ? slot.name : doorQuestion(slot);
   const answer = doorAnswer(slot);
   const date = doorDate(slot);
   const published = doorPublished(slot);
@@ -268,7 +269,7 @@ export function doorMarkdown(slot, env, slots = null) {
   ].filter(Boolean).join("\n");
   return `# ${md(headline)}
 
-> ${md(answer)} ${closed ? md(statusLine(slot)) : "Live: "}${closed ? "" : safeUrl(slot.url) ? `[${md(doorQuestion(slot) || slot.name)}](${safeUrl(slot.url)})` : md(slot.url)}
+> ${md(answer)} ${closed ? md(statusLine(slot)) : "Live: "}${closed ? "" : safeUrl(slot.url) ? `[${md((doorLabel(slot) ? "" : doorQuestion(slot)) || slot.name)}](${safeUrl(slot.url)})` : md(slot.url)}
 
 Updated ${date}. ${md(slot.name)}, door ${slot.n} of ${md(SITE_NAME)}. HTML: ${slot.path} · JSON: ${slot.path}.json · Hub: ${base}/
 

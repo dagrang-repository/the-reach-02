@@ -120,6 +120,18 @@ export const COPY = {
     tagline: "Free social casino: slots, blackjack, roulette",
     description: "A free social casino game in the browser with virtual money only - no deposit, no sign-up and no cash prizes. Start with $50,000 in virtual chips for the Golden Age slot, blackjack and European roulette. In 20 languages, for adults (18+)."
   },
+  52: {
+    tagline: "Turn your TV into the party screen",
+    description: "My Party TV turns a TV into the party screen. Your phone is the remote, guests join with one scan, and everyone plays the quiz together and shares photos on the big screen."
+  },
+  53: {
+    tagline: "12 party games on one phone",
+    description: "Twelve classic party games that need just one phone: Who's the Spy, Heads Up, Werewolf, Hot Potato, Truth or Dare, Taboo and more. Pass the phone and play together, in 25 languages. One game a day is free."
+  },
+  55: {
+    tagline: "Ludo on your TV, with phones as controllers",
+    description: "Ludo for a group: the board plays on a TV screen and each player's phone is the controller. Up to 8 players join by scanning the code on the TV."
+  },
   35: {
     tagline: "Free 8-ball pool in your browser",
     description: "Play real eight-ball pool on a full-size table, free, in your browser on a phone or PC - nothing to install and no waiting for an opponent. Includes the rules, a glossary of billiards terms and profiles of players worth knowing. In 21 languages."

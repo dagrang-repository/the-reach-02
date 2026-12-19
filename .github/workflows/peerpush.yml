@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   bot:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: playwright 1.55 has no browser build for ubuntu-latest (26) - that stopped this job on Nov 15 2026
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

@@ -520,7 +520,7 @@ t("sitemaps: pages in one file, twins and root machine files in the other, nothi
   const index = (await get("/sitemap.xml")).text;
   assert.deepEqual(locs(index), [`${BASE}/sitemap-doors.xml`], "the file submitted to a console lists pages only");
   const pages = locs((await get("/sitemap-doors.xml")).text);
-  assert.deepEqual(pages, [`${BASE}/`, `${BASE}/about`, `${BASE}/1`, `${BASE}/2`, `${BASE}/3`]);
+  assert.deepEqual(pages, [`${BASE}/`, `${BASE}/party`, `${BASE}/about`, `${BASE}/1`, `${BASE}/2`, `${BASE}/3`]);
   const second = locs((await get("/sitemap-md.xml")).text);
   for (const u of [`${BASE}/index.md`, `${BASE}/about.md`, `${BASE}/1.md`, `${BASE}/llms.txt`, `${BASE}/llms-full.txt`, `${BASE}/openapi.json`]) assert.ok(second.includes(u), `sitemap-md.xml lacks ${u}`);
   assert.ok(pages.every((u) => !/\.md$/.test(u)));
@@ -597,7 +597,7 @@ t("the about page says who is behind the hub, and its graph restates only what t
 
 t("link integrity: every internal link a page renders is a path the Worker serves", async () => {
   const seen = new Set();
-  for (const p of ["/", "/about", "/1", "/2"]) {
+  for (const p of ["/", "/party", "/about", "/1", "/2"]) {
     const { text } = await get(p);
     for (const m of text.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
       let u = m[1];

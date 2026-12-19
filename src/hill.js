@@ -13,6 +13,8 @@ import {
   metaDescription,
   homeDate,
   doorHeadline,
+  doorLabel,
+  homeH1,
   hostOf,
   safeUrl,
   keywordsJson,
@@ -246,14 +248,14 @@ export async function numberedSites(env, allFn) {
         hash: `${base}/#${n}`,
         path: `${base}/${n}`,
         id: s.id,
-        name: s.name,
+        name: repairMojibake(s.name || ""),
         /* the address the site itself names as its main page (its rel=canonical), when it is on the same site;
            the registered address stays in origin_url for keys, payments and matching */
         url: liveUrlOf(s.url, capture.canonical),
         origin_url: s.url,
         self,
-        punch: atlas.punch || s.punch_line || s.name,
-        summary: s.summary || "",
+        punch: repairMojibake(atlas.punch || s.punch_line || s.name || ""),
+        summary: repairMojibake(s.summary || ""),
         who_for: atlas.who_for || s.who_for || "",
         what_it_is: atlas.what_it_is || "",
         intents: Array.isArray(atlas.intents) ? atlas.intents.filter((x) => typeof x === "string") : [],
@@ -337,9 +339,18 @@ export const TOPICS = [
   { id: "tools", label: "Tools, converters and assistants", re: /\b(fix my pc|pc|convert\w*|converter|clock|remind\w*|assistant|ai|api|tool|file|calculator)\b/i },
   { id: "more", label: "More sites", re: /./ },
 ];
+/** The order the groups are shown in: what a visitor opens first comes first. TOPICS' own order decides matching. */
+/** Sites whose words would file them in the wrong group. */
+const TOPIC_BY_HOST = {
+  "timepasspuzzlehub.aplusz.app": "fun", "letsmeethere.aplusz.app": "travel", "myphotomagazine.aplusz.app": "tools",
+  "ineedhelp.aplusz.app": "tools", "missionforhire.aplusz.app": "tools", "allproblemssolved.aplusz.app": "tools",
+};
+const TOPIC_ORDER = ["fun", "travel", "money", "learn", "tools", "life", "hubs", "more"];
 export function topicOf(s) {
   const text = [s.name, s.punch, s.question, ...(s.keywords || []), s.description].filter(Boolean).join(" ");
   const name = String(s.name || "");
+  const fixed = TOPIC_BY_HOST[hostOf(s.url).replace(/^www\./i, "").toLowerCase()];
+  if (fixed) return fixed;
   /* the name decides first (it is what the site is), then everything it says about itself */
   return (TOPICS.find((t) => t.id !== "more" && t.re.test(name)) || TOPICS.find((t) => t.id !== "hubs" && t.re.test(text))).id;
 }
@@ -360,9 +371,11 @@ export function hillHtml(slots, graph = null, env = undefined, publicMap = null)
       const host = esc(hostOf(s.url));
       /* the site's own image as a 24 px thumbnail (decoration); doors whose origin declares none get nothing */
       const image = safeUrl(s.og_image);
-      const th = image ? `<img class="th" src="${esc(image)}" alt="" width="24" height="24" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+      const th = image ? `<img class="th" src="${esc(image)}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
       const shut = s.status === "closed" ? ` <span class="closed">(closed since ${esc(String(s.closed_since || "").slice(0, 10))})</span>` : "";
-      return `      <li id="door-${s.n}">${th}<a href="/${s.n}">${esc(s.question || doorHeadline(s))}</a> - ${live ? `<a href="${esc(live)}">${host}</a>` : host}${shut}</li>`;
+      const label = doorLabel(s);
+      const name = esc(s.name || hostOf(s.url));
+      return `      <li id="door-${s.n}">${th}<span class="what">${live ? `<a class="nm" href="${esc(live)}">${name}</a>` : name}${shut}<span class="lb">${esc(label ? label[0].toUpperCase() + label.slice(1) : s.question || doorHeadline(s))}</span></span><a class="dn" href="/${s.n}" aria-label="About ${name}">about</a></li>`;
   };
   /* doors grouped by subject under one heading each, so readers and engines see what the site covers */
   /* a door whose site sends readers on to another door's site (its canonical is that door's host) is not listed
@@ -375,9 +388,9 @@ export function hillHtml(slots, graph = null, env = undefined, publicMap = null)
     return h && h !== mine && own.has(h) && own.get(h) !== s.n;
   };
   const ordered = [...doors.filter((s) => s.status !== "closed"), ...closed].filter((s) => !dupOf(s));
-  const groups = TOPICS.map((t) => ({ t, list: ordered.filter((s) => topicOf(s) === t.id) })).filter((g) => g.list.length);
+  const groups = TOPIC_ORDER.map((id) => TOPICS.find((t) => t.id === id)).map((t) => ({ t, list: ordered.filter((s) => topicOf(s) === t.id) })).filter((g) => g.list.length);
   const items = groups
-    .map((g) => `    <section aria-labelledby="t-${g.t.id}">\n    <h2 id="t-${g.t.id}">${esc(g.t.label)}</h2>\n    <ol class="doors">\n${g.list.map(row).join("\n")}\n    </ol>\n    </section>`)
+    .map((g) => `    <section aria-labelledby="t-${g.t.id}">\n    <h2 id="t-${g.t.id}">${esc(g.t.label)}</h2>\n    <ul class="doors">\n${g.list.map(row).join("\n")}\n    </ul>\n    </section>`)
     .join("\n");
   return `<!doctype html>
 <html lang="en">
@@ -405,14 +418,23 @@ export function hillHtml(slots, graph = null, env = undefined, publicMap = null)
     body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#0f1a12;color:#e8f6e4}
     main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem}
     a{color:#8dff9a}
-    h1{margin:0 0 .6rem;font-size:1.5rem;text-align:center}
+    h1{margin:0 0 .6rem;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.15;text-align:center;text-wrap:balance}
+    .party{display:block;margin:1.4rem 0 .6rem;padding:1.1rem 1.2rem;border-radius:18px;background:#1a1038;color:#fff6ea;text-decoration:none}
+    .party b{display:block;font-size:1.5rem;line-height:1.2;color:#ffc94d}
+    .party:hover{filter:brightness(1.15)}
+    .ai{margin-top:2.6rem;padding-top:1rem;border-top:1px solid #2d5a34;color:#9bb89a;font-size:.95rem}
+    .ai h2{margin-top:0}
     .lead{margin:.2rem 0 .6rem}
     .meta{color:#9bb89a;font-size:.9rem;margin:0 0 1.2rem;text-align:center}
     .tag{color:#9bb89a;margin:.2rem 0 1rem;text-align:center}
     h2{font-size:1.05rem;margin:1.4rem 0 .3rem}
-    .doors{padding-left:1.4rem;line-height:1.7;margin-top:0}
-    .doors li{overflow-wrap:anywhere}
-    img.th{width:24px;height:24px;object-fit:cover;border-radius:5px;vertical-align:-6px;margin-right:.45rem;border:1px solid #2d5a34;background:#15241a}
+    .doors{list-style:none;padding:0;margin:0}
+    .doors li{display:flex;align-items:center;gap:.8rem;padding:.55rem 0;border-top:1px solid #20402a;overflow-wrap:anywhere}
+    .what{flex:1;min-width:0}
+    .nm{font-weight:700}
+    .lb{display:block;color:#c4d9c2;font-size:.95rem}
+    .dn{flex:none;color:#9bb89a;font-size:.85rem;padding:.6rem 0 .6rem .6rem}
+    img.th{flex:none;width:40px;height:40px;object-fit:cover;border-radius:9px;border:1px solid #2d5a34;background:#15241a}
     .closed{color:#d9a35c;font-size:.85rem}
     .n{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#8dff9a}
     .btn{display:inline-block;padding:.7rem 1.1rem;border-radius:12px;background:#8dff9a;color:#0f1a12;font-weight:700;text-decoration:none;border:0;font-size:1rem;cursor:pointer}
@@ -423,13 +445,17 @@ export function hillHtml(slots, graph = null, env = undefined, publicMap = null)
 </head>
 <body>
 <main>
-  <h1>${esc(question)}</h1>
+  <h1>${esc(homeH1(count))}</h1>
   <p class="tag">${esc(SITE_NAME)}. ${esc(TAGLINE)}</p>
+  <a class="party" href="/party"><b>Party tonight?</b>Games on one phone, karaoke, and Ludo on the TV</a>
+  <nav aria-label="Doors" id="doors">
+${items || "    <ul class=\"doors\"><li>No doors yet.</li></ul>"}
+  </nav>
+  <section class="ai" aria-labelledby="ai">
+  <h2 id="ai">${esc(question)}</h2>
   <p class="lead">${answerHtml(answer, base)}</p>
   <p class="meta">Updated <time datetime="${esc(date)}">${esc(date)}</time> &middot; ${doors.length} door${doors.length === 1 ? "" : "s"} &middot; <a href="/index.md">Markdown</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/sites.json">sites.json</a> &middot; <a href="/atlas.md">atlas</a> &middot; <a href="/about">about</a></p>
-  <nav aria-label="Doors" id="doors">
-${items || "    <ol class=\"doors\"><li>No doors yet.</li></ol>"}
-  </nav>
+  </section>
   <footer class="foot"><a href="/add" class="btn">Add site</a><a href="/">${esc(SITE_ALT)}</a><a href="${esc(REPO)}">Source</a><button id="pwaGo" class="btn">Install App</button></footer>
 </main>
 <script>
@@ -485,6 +511,7 @@ ${doors || "- (no doors yet)"}
 
 ## Machine surfaces
 
+- Party page (games, karaoke, Ludo on the TV): ${base}/party
 - Which site answers X: ${base}/match?q=X
 - Every door as HTML / Markdown / JSON: ${base}/{n} · ${base}/{n}.md · ${base}/{n}.json
 - Atlas (what each site answers): ${base}/atlas.md · ${base}/atlas.json

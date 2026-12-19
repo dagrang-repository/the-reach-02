@@ -639,7 +639,7 @@ export function oembedFor(base, target, slots) {
 const API_CLASS = /^\/(v1\/|mcp$|a2a$|api\/|match$|status\.json$)/;
 const FEED_CLASS = /^\/(sitemap[^/]*\.xml|network-sitemaps\.json|feed\.xml|rss\.xml|atom\.xml|feed\.json)$/;
 const DISCOVERY_CLASS = /^\/(\.well-known\/|mcp\/server-card$|llms[^/]*\.txt$|llms\/|robots\.txt$|ai\.txt$|license\.xml$|tdmrep\.json$|openapi\.json$|opensearch\.xml$|server\.json$|AGENTS\.md$|humans\.txt$|seo\/|skills\/|manifest\.json$|sw\.js$|catalog\.json$|jsonld\.json$|sites\.(json|md|txt)$|atlas\.(json|md|txt)$|OPEN-DOORS\.json$|SITE-STRUCTURE\.md$|wikidata\.json$|wayback\.json$|ai-catalog\.json$|[A-Za-z0-9_-]{8,128}\.txt$)/;
-const CONTENT_CLASS = /^\/(index\.md|about(\.md)?|\d+(\.md|\.json)?)?$/;
+const CONTENT_CLASS = /^\/(index\.md|party|about(\.md)?|\d+(\.md|\.json)?)?$/;
 /* THE noindex list is seo/structure.json's noindex_patterns (src/seo.js): one array, served as declared and applied
    as declared. A trailing slash is a prefix, anything else an exact path. */
 const NOINDEX_PATTERNS = Array.isArray(SEO_STRUCTURE?.noindex_patterns) ? SEO_STRUCTURE.noindex_patterns : [];
@@ -676,6 +676,7 @@ export function linkFor(path, base) {
   ];
   if (path === "/") links.unshift(`<${base}/index.md>; rel="alternate"; type="text/markdown"`, `<${base}/>; rel="canonical"`);
   if (path === "/index.md") links.unshift(`<${base}/>; rel="alternate"; type="text/html"`, `<${base}/>; rel="canonical"`);
+  if (path === "/party") links.unshift(`<${base}/party>; rel="canonical"`);
   if (path === "/about") links.unshift(`<${base}/about.md>; rel="alternate"; type="text/markdown"`, `<${base}/about>; rel="canonical"`);
   if (path === "/about.md") links.unshift(`<${base}/about>; rel="alternate"; type="text/html"`, `<${base}/about>; rel="canonical"`);
   const door = path.match(/^\/(\d+)(\.md|\.json)?$/);

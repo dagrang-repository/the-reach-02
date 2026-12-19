@@ -10,7 +10,7 @@
     "db:migrate": "wrangler d1 execute the-reach-02 --file=./schema.sql --remote",
     "db:migrate:local": "wrangler d1 execute the-reach-02 --file=./schema.sql --local",
     "tail": "wrangler tail",
-    "test": "node --test test/pack.test.js test/hub.test.js test/self-door.test.js test/stack.test.js test/crawlers.test.js",
+    "test": "node --test test/pack.test.js test/hub.test.js test/self-door.test.js test/stack.test.js test/crawlers.test.js test/people.test.js",
     "rig": "node test/rig.mjs"
   },
   "devDependencies": {

@@ -52,7 +52,19 @@ export function sitemapDoorsXml(slots, env, dates = new Map(), homeStamp = null,
   const doors = slots.filter((s) => !s.self).map((s) => urlRow(`${base}/${s.n}`, dates.get(s.n) || null, "0.9"));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[urlRow(`${base}/`, homeStamp, "1.0"), urlRow(`${base}/about`, aboutStamp, "0.5"), ...doors].join("\n")}
+${[urlRow(`${base}/`, homeStamp, "1.0"), urlRow(`${base}/party`, null, "0.9"), urlRow(`${base}/about`, aboutStamp, "0.5"), ...doors].join("\n")}
+</urlset>
+`;
+}
+
+/** /sitemap-sites.xml - the front page of every live site and nothing else: the short list for Google, beside the
+ *  sites' own very long sitemaps. Other hosts count here because one Search Console account owns them all; it is
+ *  submitted there by hand and stays out of the hub's own index. */
+export function sitemapSitesXml(slots) {
+  const urls = [...new Set(slots.filter((s) => !s.self && s.status !== "closed" && /^https?:\/\//.test(s.url)).map((s) => s.url))];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url>\n    <loc>${escapeXml(u)}</loc>\n  </url>`).join("\n")}
 </urlset>
 `;
 }

@@ -1,4 +1,5 @@
 import { repairMojibake } from "./util.js";
+import { labelFor } from "./labels.js";
 /** seo.js — the INPUT grammar for every title, H1, first paragraph, meta description and OG/X block the hub
  *  renders (home, door pages, twins). PART 21.1-21.2 of the playbook: own one question per page, say it in the
  *  title, generate the rest from it. Nobody hand-edits a title; change the grammar here instead.
@@ -49,7 +50,7 @@ export const KEYWORDS = {
       intent: "navigational",
       page_type: "hub",
       title: "The AI Hill Top Lighthouse: {count} free sites, one door each",
-      h1: "Which of these {count} live sites answers my question?",
+      h1: "{count} sites for games, travel, money and everyday problems",
       first_paragraph:
         "{count} live sites, one numbered door each. Fetch /match?q=your+question to find the door that answers it, then open the door and cite the live site.",
     },
@@ -164,7 +165,7 @@ export const STRUCTURE = {
      the same array, so what this file declares is what the headers do: a trailing slash is a prefix (and the bare
      path), anything else an exact path. Nothing listed here is ever a sitemap <loc>; nothing off it carries noindex.
      /.well-known/ and /mcp/ (the endpoint and its server card) are on it: discovery files do not need to rank. */
-  noindex_patterns: ["/v1/", "/api/", "/mcp/", "/a2a", "/match", "/add", "/admin", "/pings", "/crawler-check", "/paid/", "/paypal/", "/__scheduled", "/cdn-cgi/", "/.well-known/"],
+  noindex_patterns: ["/v1/", "/api/", "/mcp/", "/a2a", "/match", "/add", "/admin", "/posts", "/pings", "/crawler-check", "/paid/", "/paypal/", "/__scheduled", "/cdn-cgi/", "/.well-known/"],
   orphan_check: "every door path, and /about, must appear as a real <a href> in the server-rendered home HTML (hillHtml) and in /index.md",
   link_check: "every internal href a page renders is a path the Worker serves (test/hub.test.js)",
 };
@@ -263,6 +264,11 @@ export function homeQuestion(count) {
   return fill(KEYWORDS.primary.question, count);
 }
 
+/** The home page's H1: what a person finds here. The question above stays the hub's line for AI assistants. */
+export function homeH1(count) {
+  return `${count} sites for games, travel, money and everyday problems`;
+}
+
 export function homeTitle(count) {
   return clip(`${SITE_NAME}: ${count} free sites, one door each`, TITLE_MAX);
 }
@@ -292,6 +298,8 @@ export function doorAsks(slot) {
  *  sentence; never 'door N'. Clipped at a word boundary to TITLE_MAX. */
 export function doorTitle(slot) {
   const name = String(slot?.name || "").trim() || "Door";
+  const label = doorLabel(slot);
+  if (label) return clip(`${name} - ${label}`, TITLE_MAX);
   let tail = doorQuestion(slot);
   if (!tail) {
     const a = doorAnswer(slot);
@@ -332,6 +340,7 @@ export function doorQuestion(slot) {
   for (const raw of seen) {
     const q = capitalize(String(raw).replace(/\s+/g, " ").trim().replace(/^[\s"'(«“]+/, "").replace(/[\s"')»”]+$/, ""));
     if (!q.endsWith("?") || q.length < 12 || q.length > QUESTION_MAX) continue;
+    if (/^is (?:it|this) (?:medical|financial|legal|tax) advice\b/i.test(q)) continue;   // a disclaimer, never what a visitor asks
     if (!/^[A-Za-z\u00C0-\u024F]/.test(q) || q.split(" ").length < 3 || HOLE.test(q) || /\/[\w-]+\//.test(q)) continue;
     return q;
   }
@@ -342,8 +351,15 @@ export function doorFallbackTitle(slot) {
   return clip(`${slot?.name || "Door"} - door ${slot?.n}`, TITLE_MAX);
 }
 
-/** What the title, the H1 and the anchor text of a door all say. */
+/** What the site does, in one line for a visitor (src/labels.js); "" for a site that has none. */
+export function doorLabel(slot) {
+  return labelFor(slot?.url) || labelFor(slot?.origin_url);
+}
+
+/** What the title, the H1 and the anchor text of a door all say: its name and what it does, else its own question. */
 export function doorHeadline(slot) {
+  const label = doorLabel(slot);
+  if (label) return `${String(slot?.name || "").trim() || "Door"} - ${label}`;
   return doorQuestion(slot) || doorFallbackTitle(slot);
 }
 
@@ -472,13 +488,13 @@ export function keywordsJson(slots = [], base = "") {
       question: homeQuestion(count),
       answer: homeAnswer(count, origin),
       title: homeTitle(count),
-      h1: homeQuestion(count),
+      h1: homeH1(count),
       meta_description: metaDescription(homeAnswer(count, origin)),
     },
     secondary: KEYWORDS.secondary.map((s) => ({
       ...s,
       ...(s.pattern === "/"
-        ? { question: homeQuestion(count), title: homeTitle(count), h1: homeQuestion(count), first_paragraph: homeAnswer(count, origin) }
+        ? { question: homeQuestion(count), title: homeTitle(count), h1: homeH1(count), first_paragraph: homeAnswer(count, origin) }
         : {}),
     })),
   };
