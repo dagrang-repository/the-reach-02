@@ -43,7 +43,7 @@ Every file is served by the Worker (`src/`) from one resolver; there are no stat
 | PWA | https://reach2.aplusz.app/manifest.json · https://reach2.aplusz.app/sw.js |
 | Add a door | https://reach2.aplusz.app/add |
 
-## Doors (58) — auto-updated 2026-12-19 from [sites.json](sites.json)
+## Doors (58) — auto-updated 2026-12-20 from [sites.json](sites.json)
 
 | # | Door | Live | What it answers | Languages | Wikidata |
 |---|---|---|---|---|---|
@@ -86,8 +86,8 @@ Every file is served by the Worker (`src/`) from one resolver; there are no stat
 | 37 | [The Secret](https://reach2.aplusz.app/37) | [thesecret.aplusz.app](https://thesecret.aplusz.app/en/) | Answers one question: "How do I get an invitation code for The Secret (thesecret.aplusz.app), where do I enter it, and what is inside?" | 12 |  |
 | 38 | [Teach Me Anything](https://reach2.aplusz.app/38) | [teachmeanything.aplusz.app](https://teachmeanything.aplusz.app/en/) | Teach Me (teachmeanything.aplusz.app) is a free, distraction-free learning site: type anything you want to learn and follow a 100-lesson course run by one learning engine: summary and plan, a level choice, then lessons that each check… | 30 |  |
 | 39 | [Singles Ready To Mingle](https://reach2.aplusz.app/39) | [singlesreadytomingle.aplusz.app](https://singlesreadytomingle.aplusz.app/en) | Marriage-minded, city-based matchmaking. Real, verified profiles and calm, scheduled introductions — not endless messaging. | 11 |  |
-| 40 | [My Assistant for Men](https://reach2.aplusz.app/40) | [myassistantformale.aplusz.app](https://myassistantformale.aplusz.app/en/) | Answers one question: "Which private AI assistant, made for men, works straight away — no API key, no setup — with a free trial and a simple price?" | 20 |  |
-| 41 | [My Assistant for Women](https://reach2.aplusz.app/41) | [myassistantforfemale.aplusz.app](https://myassistantforfemale.aplusz.app/en/) | Answers one question: "Which private AI assistant, made for women, works straight away — no API key, no setup — with a free trial and a simple price?" | 20 |  |
+| 40 | [My Assistant for Men](https://reach2.aplusz.app/40) | [myassistantformale.aplusz.app](https://myassistantformale.aplusz.app/en/) | Answers one question: "Which private AI assistant, made for men, works straight away — no API key, no setup — with a simple price?" My Assistant for Men: €9 a month for unlimited chats, or prepaid credit from €2 to €100. | 20 |  |
+| 41 | [My Assistant for Women](https://reach2.aplusz.app/41) | [myassistantforfemale.aplusz.app](https://myassistantforfemale.aplusz.app/en/) | Answers one question: "Which private AI assistant, made for women, works straight away — no API key, no setup — with a simple price?" My Assistant for Women: €9 a month for unlimited chats, or prepaid credit from €2 to €100. | 20 |  |
 | 42 | [Jensen Huang & Alice Huang](https://reach2.aplusz.app/42) | [jensenalice.aplusz.app](https://jensenalice.aplusz.app/en/) | Answers one question: what is the latest news on Jensen Huang (chief executive of Nvidia) and Alice Huang? A live list of articles from verified publishers and posts on X, newest first, refreshed every 15 minutes. | 35 |  |
 | 43 | [My News Reader](https://reach2.aplusz.app/43) | [mynewsreader.aplusz.app](https://mynewsreader.aplusz.app/en/) | Answers: What are today's top news stories in each section — World, Business, Tech, Science, Health, Sport, Culture, Politics, Environment, Travel, Food, Good News — from established publishers, in my language, with each publisher's own… | 19 |  |
 | 44 | [My Photo Magazine](https://reach2.aplusz.app/44) | [myphotomagazine.aplusz.app](https://myphotomagazine.aplusz.app/en/) | Answers: Which app turns my own photo folders, or a photo website, into a page-turning magazine in my browser — without uploading my photos — and what does it cost? | 24 |  |
