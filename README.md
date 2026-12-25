@@ -43,7 +43,7 @@ Every file is served by the Worker (`src/`) from one resolver; there are no stat
 | PWA | https://reach2.aplusz.app/manifest.json · https://reach2.aplusz.app/sw.js |
 | Add a door | https://reach2.aplusz.app/add |
 
-## Doors (58) — auto-updated 2026-12-24 from [sites.json](sites.json)
+## Doors (58) — auto-updated 2026-12-25 from [sites.json](sites.json)
 
 | # | Door | Live | What it answers | Languages | Wikidata |
 |---|---|---|---|---|---|
@@ -104,9 +104,9 @@ Every file is served by the Worker (`src/`) from one resolver; there are no stat
 | 55 | [Ludo Big Screen: 8 Players](https://reach2.aplusz.app/55) | [ludobigscreen.aplusz.app](https://ludobigscreen.aplusz.app/) | Ludo Big Screen is Ludo for a group: the board plays on a TV screen, and each player's phone is the controller. Up to 8 players join by scanning the code on the TV. | 31 |  |
 | 56 | [My Karaoke TV](https://reach2.aplusz.app/56) | [mykaraoketv.aplusz.app](https://mykaraoketv.aplusz.app/en/) | How do I show karaoke lyrics on my TV with my phone as the remote? On your TV, open mykaraoketv.aplusz.app/tv. Type its 4-digit code on your phone, pick a song and sing: the lyrics play on the big screen. Free: 2 hours a day. | 39 |  |
 | 57 | [Mission for HIRE](https://reach2.aplusz.app/57) | [missionforhire.aplusz.app](https://missionforhire.aplusz.app/) | Answers one question: I cannot be in {city} myself - can a real person go there in my place, do the thing, and send me proof, and what does it cost? One named human operator, 143 cities, 12 mission types, 2 languages. | 1 |  |
-| 58 | [I NEED HELP](https://reach2.aplusz.app/58) | [ineedhelp.aplusz.app](https://ineedhelp.aplusz.app/) | A simple service directory to find local help and discover independent people offering services. | 1 |  |
+| 58 | [I NEED HELP](https://reach2.aplusz.app/58) | [ineedhelp.aplusz.app](https://ineedhelp.aplusz.app/) | A simple service directory to find local help and discover independent people offering services. | 10 |  |
 
-Doors with a Wikidata item: 0 of 58 (hub count: 0) · Wayback snapshots: 225 · one more door: https://reach2.aplusz.app/add
+Doors with a Wikidata item: 0 of 58 (hub count: 0) · Wayback snapshots: 248 · one more door: https://reach2.aplusz.app/add
 
 ## How it runs
 

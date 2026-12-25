@@ -1,7 +1,7 @@
 {
   "name": "The AI Hill Top Lighthouse",
   "tagline": "Nothing you build ever starts invisible again.",
-  "generated": "2026-12-24T07:28:05.482Z",
+  "generated": "2026-12-25T07:42:15.359Z",
   "count": 58,
   "record_fields": [
     "n",
@@ -1661,7 +1661,7 @@
       "indexnow_key": "3f1c62bca8817c273ecfeee300141459",
       "key_url": "https://teachmeanything.aplusz.app/3f1c62bca8817c273ecfeee300141459.txt",
       "llms_txt": "https://teachmeanything.aplusz.app/llms.txt",
-      "description": "Teach Me (teachmeanything.aplusz.app) is a free, distraction-free learning site: type anything you want to learn and follow a 100-lesson course run by one learning engine: summary and plan, a level choice, then lessons that each check understanding with 5 questions before moving on. Its library grows by itself every few minutes (today 117921 subjects, 2643 full courses of 100 lessons) and every new question becomes a lesson for everyone.",
+      "description": "Teach Me (teachmeanything.aplusz.app) is a free, distraction-free learning site: type anything you want to learn and follow a 100-lesson course run by one learning engine: summary and plan, a level choice, then lessons that each check understanding with 5 questions before moving on. Its library grows by itself every few minutes (today 117923 subjects, 2643 full courses of 100 lessons) and every new question becomes a lesson for everyone.",
       "languages": [
         "en",
         "hi",
@@ -1708,7 +1708,7 @@
       "door_md": "https://reach2.aplusz.app/38.md",
       "hash": "https://reach2.aplusz.app/#38",
       "localized": 29,
-      "captured_at": "2026-12-23T01:02:13.125Z"
+      "captured_at": "2026-12-25T03:02:04.222Z"
     },
     {
       "n": 39,
@@ -2647,23 +2647,31 @@
       "llms_txt": "https://ineedhelp.aplusz.app/llms.txt",
       "description": "A simple service directory to find local help and discover independent people offering services.",
       "languages": [
-        "en"
+        "en",
+        "ar",
+        "de",
+        "es",
+        "fil",
+        "fr",
+        "hi",
+        "id",
+        "pt",
+        "zh"
       ],
-      "languages_count": 1,
+      "languages_count": 10,
       "feed": "",
       "og_image": "https://ineedhelp.aplusz.app/og.jpg",
       "jsonld_types": [
         "WebSite",
-        "Organization",
-        "WebPage"
+        "Organization"
       ],
       "title": "I NEED HELP — Find the help you need. Offer what you can do.",
-      "canonical": "https://ineedhelp.aplusz.app/",
+      "canonical": "",
       "door": "https://reach2.aplusz.app/58",
       "door_md": "https://reach2.aplusz.app/58.md",
       "hash": "https://reach2.aplusz.app/#58",
-      "localized": 0,
-      "captured_at": "2026-12-02T19:16:09.080Z"
+      "localized": 9,
+      "captured_at": "2026-12-24T12:02:04.777Z"
     }
   ]
 }
