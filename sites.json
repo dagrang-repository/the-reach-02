@@ -1,8 +1,8 @@
 {
   "name": "The AI Hill Top Lighthouse",
   "tagline": "Nothing you build ever starts invisible again.",
-  "generated": "2026-12-25T07:42:15.359Z",
-  "count": 58,
+  "generated": "2026-12-26T07:18:59.812Z",
+  "count": 59,
   "record_fields": [
     "n",
     "name",
@@ -1292,7 +1292,7 @@
       "indexnow_key": "fc0141c4ba85e5f86c3ec77d71beb0cc",
       "key_url": "https://thecentralwebhub.aplusz.app/fc0141c4ba85e5f86c3ec77d71beb0cc.txt",
       "llms_txt": "https://thecentralwebhub.aplusz.app/llms.txt",
-      "description": "One address that lists every live site in this network, what each one answers, and where a model should fetch the answer instead of guessing. 57 sites, published in 61 languages.",
+      "description": "One address that lists every live site in this network, what each one answers, and where a model should fetch the answer instead of guessing. 58 sites, published in 61 languages.",
       "languages": [
         "en",
         "ar",
@@ -1369,7 +1369,7 @@
       "door_md": "https://reach2.aplusz.app/32.md",
       "hash": "https://reach2.aplusz.app/#32",
       "localized": 60,
-      "captured_at": "2026-12-16T17:03:19.944Z"
+      "captured_at": "2026-12-26T02:02:18.270Z"
     },
     {
       "n": 33,
@@ -2649,16 +2649,31 @@
       "languages": [
         "en",
         "ar",
+        "bn",
+        "ceb",
         "de",
         "es",
         "fil",
         "fr",
         "hi",
         "id",
+        "it",
+        "ja",
+        "ko",
+        "ms",
+        "nl",
+        "pl",
         "pt",
+        "ru",
+        "sw",
+        "th",
+        "tr",
+        "uk",
+        "ur",
+        "vi",
         "zh"
       ],
-      "languages_count": 10,
+      "languages_count": 25,
       "feed": "",
       "og_image": "https://ineedhelp.aplusz.app/og.jpg",
       "jsonld_types": [
@@ -2670,8 +2685,30 @@
       "door": "https://reach2.aplusz.app/58",
       "door_md": "https://reach2.aplusz.app/58.md",
       "hash": "https://reach2.aplusz.app/#58",
-      "localized": 9,
-      "captured_at": "2026-12-24T12:02:04.777Z"
+      "localized": 21,
+      "captured_at": "2026-12-25T13:01:46.540Z"
+    },
+    {
+      "n": 59,
+      "name": "Revised Kama Sutras 2027",
+      "url": "https://revisedkamasutras2027.dumaguete.uk/",
+      "sitemap": "",
+      "indexnow_key": "7cc2525ac18c7a834f535799c0634ca9",
+      "key_url": "https://revisedkamasutras2027.dumaguete.uk/7cc2525ac18c7a834f535799c0634ca9.txt",
+      "llms_txt": "",
+      "description": "100 positions for adult couples (18+), each written from a real, open-licence historical painting, print or drawing, in 15 languages.",
+      "languages": [],
+      "languages_count": 0,
+      "feed": "",
+      "og_image": "",
+      "jsonld_types": [],
+      "title": "",
+      "canonical": "",
+      "door": "https://reach2.aplusz.app/59",
+      "door_md": "https://reach2.aplusz.app/59.md",
+      "hash": "https://reach2.aplusz.app/#59",
+      "localized": 0,
+      "captured_at": ""
     }
   ]
 }
