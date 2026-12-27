@@ -43,7 +43,7 @@ Every file is served by the Worker (`src/`) from one resolver; there are no stat
 | PWA | https://reach2.aplusz.app/manifest.json · https://reach2.aplusz.app/sw.js |
 | Add a door | https://reach2.aplusz.app/add |
 
-## Doors (59) — auto-updated 2026-12-26 from [sites.json](sites.json)
+## Doors (59) — auto-updated 2026-12-27 from [sites.json](sites.json)
 
 | # | Door | Live | What it answers | Languages | Wikidata |
 |---|---|---|---|---|---|
@@ -100,14 +100,14 @@ Every file is served by the Worker (`src/`) from one resolver; there are no stat
 | 51 | [Writer2Reader](https://reach2.aplusz.app/51) | [writer2reader.aplusz.app](https://writer2reader.aplusz.app/en/) | Answers: where can I read free stories, novels, essays and poems by independent writers, and pay the writer directly? | 24 |  |
 | 52 | [My Party TV](https://reach2.aplusz.app/52) | [mypartytv.aplusz.app](https://mypartytv.aplusz.app/) | Turn your TV into the party screen. Your phone is the remote, guests join with one scan, and everyone plays the quiz and shares photos. | 20 |  |
 | 53 | [Social Group Games](https://reach2.aplusz.app/53) | [socialgroupgames.aplusz.app](https://socialgroupgames.aplusz.app/en/) | Answers: Which party games can a group play on one phone? 12 classic party games on one phone: Who’s the Spy, Heads Up, Werewolf, Hot Potato, Truth or Dare, Taboo and more. | 24 |  |
-| 54 | [Verge Heights Journal](https://reach2.aplusz.app/54) | [journal.dagrang.workers.dev](https://journal.dagrang.workers.dev/en/) | Answers one question per site of the Verge Heights network: which site solves this, what does it do, and where is it? 57 sites, one page per site, 6 languages (en, es, pt, fr, de, id). | 6 |  |
+| 54 | [Verge Heights Journal](https://reach2.aplusz.app/54) | [journal.dagrang.workers.dev](https://journal.dagrang.workers.dev/en/) | Answers one question per site of the Verge Heights network: which site solves this, what does it do, and where is it? 58 sites, one page per site, 6 languages (en, es, pt, fr, de, id). | 6 |  |
 | 55 | [Ludo Big Screen: 8 Players](https://reach2.aplusz.app/55) | [ludobigscreen.aplusz.app](https://ludobigscreen.aplusz.app/) | Ludo Big Screen is Ludo for a group: the board plays on a TV screen, and each player's phone is the controller. Up to 8 players join by scanning the code on the TV. | 31 |  |
 | 56 | [My Karaoke TV](https://reach2.aplusz.app/56) | [mykaraoketv.aplusz.app](https://mykaraoketv.aplusz.app/en/) | How do I show karaoke lyrics on my TV with my phone as the remote? On your TV, open mykaraoketv.aplusz.app/tv. Type its 4-digit code on your phone, pick a song and sing: the lyrics play on the big screen. Free: 2 hours a day. | 39 |  |
 | 57 | [Mission for HIRE](https://reach2.aplusz.app/57) | [missionforhire.aplusz.app](https://missionforhire.aplusz.app/) | Answers one question: I cannot be in {city} myself - can a real person go there in my place, do the thing, and send me proof, and what does it cost? One named human operator, 143 cities, 12 mission types, 2 languages. | 1 |  |
 | 58 | [I NEED HELP](https://reach2.aplusz.app/58) | [ineedhelp.aplusz.app](https://ineedhelp.aplusz.app/) | A simple service directory to find local help and discover independent people offering services. | 25 |  |
-| 59 | [Revised Kama Sutras 2027](https://reach2.aplusz.app/59) | [revisedkamasutras2027.dumaguete.uk](https://revisedkamasutras2027.dumaguete.uk/) | 100 positions for adult couples (18+), each written from a real, open-licence historical painting, print or drawing, in 15 languages. | 1 |  |
+| 59 | [Revised Kama Sutras 2027](https://reach2.aplusz.app/59) | [revisedkamasutras2027.dumaguete.uk](https://revisedkamasutras2027.dumaguete.uk/en/) | 100 positions for adult couples (18+), each written from a real, open-licence historical painting, print or drawing, in 15 languages. | 15 |  |
 
-Doors with a Wikidata item: 0 of 59 (hub count: 0) · Wayback snapshots: 248 · one more door: https://reach2.aplusz.app/add
+Doors with a Wikidata item: 0 of 59 (hub count: 0) · Wayback snapshots: 261 · one more door: https://reach2.aplusz.app/add
 
 ## How it runs
 
