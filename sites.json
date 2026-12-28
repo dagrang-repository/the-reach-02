@@ -1,7 +1,7 @@
 {
   "name": "The AI Hill Top Lighthouse",
   "tagline": "Nothing you build ever starts invisible again.",
-  "generated": "2026-12-27T07:18:23.913Z",
+  "generated": "2026-12-28T08:13:00.543Z",
   "count": 59,
   "record_fields": [
     "n",
@@ -2727,7 +2727,7 @@
       "door": "https://reach2.aplusz.app/59",
       "door_md": "https://reach2.aplusz.app/59.md",
       "hash": "https://reach2.aplusz.app/#59",
-      "localized": 12,
+      "localized": 14,
       "captured_at": "2026-12-26T08:02:05.642Z"
     }
   ]
