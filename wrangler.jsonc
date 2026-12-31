@@ -7,7 +7,7 @@
   "workers_dev": false,
   "observability": { "enabled": true },
   "triggers": { "crons": ["0 * * * *", "0 */6 * * *"] },
-  "ai": { "binding": "AI" },
+  "services": [{ "binding": "AI", "service": "cf-ai-guard", "entrypoint": "Guard" }],
   "d1_databases": [
     {
       "binding": "DB",
